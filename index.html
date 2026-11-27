@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPro | Sri Lankan G.C.E. A/L Commerce AI Learning Platform</title>
+
+  <!-- Google Fonts: Inter & Noto Sans Sinhala for crisp bilingual typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Marked.js for clean Markdown rendering in AI responses -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            eduDark: '#163B75',
+            eduPrimary: '#3478F6',
+            eduLight: '#F4F7FC',
+            eduText: '#17243A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Sinhala', 'sans-serif'],
+            sinhala: ['Noto Sans Sinhala', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(22, 59, 117, 0.08)',
+            'card': '0 4px 20px -2px rgba(23, 36, 58, 0.06)',
+            'glow': '0 0 25px rgba(52, 120, 246, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+      background-color: #F4F7FC;
+      color: #17243A;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F7FC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Markdown Styles inside AI Chat Bubbles */
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+      font-weight: 700;
+      color: #163B75;
+      margin-top: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+    .markdown-body h3 { font-size: 1.05rem; }
+    .markdown-body p {
+      margin-bottom: 0.65rem;
+      line-height: 1.65;
+    }
+    .markdown-body ul, .markdown-body ol {
+      margin-left: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .markdown-body ul { list-style-type: disc; }
+    .markdown-body ol { list-style-type: decimal; }
+    .markdown-body li { margin-bottom: 0.25rem; }
+    .markdown-body strong { color: #163B75; font-weight: 600; }
+    .markdown-body code {
+      background-color: #EEF2FF;
+      color: #1E40AF;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.375rem;
+      font-size: 0.875em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .markdown-body pre {
+      background-color: #17243A;
+      color: #F8FAFC;
+      padding: 0.85rem;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      margin-bottom: 0.75rem;
+    }
+    .markdown-body pre code {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.9rem;
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+    .markdown-body th {
+      background-color: #163B75;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      font-weight: 600;
+    }
+    .markdown-body td {
+      border: 1px solid #E2E8F0;
+      padding: 0.5rem 0.75rem;
+      background-color: #FFFFFF;
+    }
+    .markdown-body tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+    .markdown-body blockquote {
+      border-left: 4px solid #3478F6;
+      background-color: #EFF6FF;
+      padding: 0.5rem 0.85rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin-bottom: 0.75rem;
+      color: #1E3A8A;
+    }
+
+    /* Pulse ring for voice recording */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .recording-pulse {
+      animation: pulse-ring 1.5s infinite;
+    }
+
+    /* Typing dots animation */
+    .typing-dot {
+      animation: typingBounce 1.4s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-eduPrimary selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-18">
+        <!-- Brand Logo & Stream Selector -->
+        <div class="flex items-center gap-3">
+          <button onclick="switchView('home')" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-eduDark to-eduPrimary flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <div class="text-left">
+              <span class="text-xl font-extrabold tracking-tight text-eduDark">Edu<span class="text-eduPrimary">Pro</span></span>
+              <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 -mt-1">Sri Lanka A/L</span>
+            </div>
+          </button>
+
+          <!-- Expandable Stream Selector Badge -->
+          <div class="relative hidden sm:block ml-2">
+            <button id="stream-dropdown-btn" onclick="toggleStreamMenu()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-eduDark text-xs font-semibold border border-blue-200 transition">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span data-i18n="streamCommerce">A/L Commerce</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-eduPrimary"></i>
+            </button>
+            <div id="stream-dropdown-menu" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-2xl shadow-soft border border-slate-100 p-2 z-50">
+              <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="selectStream">Select A/L Stream</div>
+              <button onclick="selectStream('commerce')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-blue-50/80 text-eduDark font-semibold text-xs">
+                <span class="flex items-center gap-2"><i data-lucide="briefcase" class="w-4 h-4 text-eduPrimary"></i> <span data-i18n="streamCommerce">A/L Commerce</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px]">Active</span>
+              </button>
+              <button onclick="selectStream('future')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-500 text-xs mt-1">
+                <span class="flex items-center gap-2"><i data-lucide="flask-conical" class="w-4 h-4"></i> Physical & Bio Science</span>
+                <span class="text-[10px] bg-slate-100 px-2 py-0.5 rounded-full">Soon</span>
+              </button>
+              <button onclick="selectStream('future')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-500 text-xs mt-0.5">
+                <span class="flex items-center gap-2"><i data-lucide="cpu" class="w-4 h-4"></i> Engineering Tech</span>
+                <span class="text-[10px] bg-slate-100 px-2 py-0.5 rounded-full">Soon</span>
+              </button>
+              <button onclick="selectStream('future')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-500 text-xs mt-0.5">
+                <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4"></i> Arts Stream</span>
+                <span class="text-[10px] bg-slate-100 px-2 py-0.5 rounded-full">Soon</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button onclick="switchView('home')" id="nav-home" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-eduDark text-white">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span data-i18n="navHome">Home</span>
+          </button>
+          <button onclick="switchView('chat')" id="nav-chat" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+            <i data-lucide="bot" class="w-4 h-4 text-eduPrimary"></i>
+            <span data-i18n="navAiTutor">AI Tutor</span>
+          </button>
+          <button onclick="switchView('syllabus')" id="nav-syllabus" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-eduPrimary"></i>
+            <span data-i18n="navSubjects">Subjects & Syllabus</span>
+          </button>
+          <button onclick="switchView('practice')" id="nav-practice" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-eduPrimary"></i>
+            <span data-i18n="navPractice">Practice & Exams</span>
+          </button>
+        </nav>
+
+        <!-- Right Controls: Bilingual UI Language Toggle + Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <!-- UI Language Switcher -->
+          <div class="inline-flex items-center bg-eduLight p-1 rounded-xl border border-slate-200" role="group" aria-label="Interface Language">
+            <button onclick="setUiLanguage('en')" id="lang-btn-en" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-eduDark shadow-sm">
+              EN
+            </button>
+            <button onclick="setUiLanguage('si')" id="lang-btn-si" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-eduDark font-sinhala">
+              සිංහල
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <button onclick="switchView('home'); toggleMobileMenu()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-eduDark hover:bg-blue-50">
+        <i data-lucide="home" class="w-4 h-4 text-eduPrimary"></i>
+        <span data-i18n="navHome">Home</span>
+      </button>
+      <button onclick="switchView('chat'); toggleMobileMenu()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-eduDark hover:bg-blue-50">
+        <i data-lucide="bot" class="w-4 h-4 text-eduPrimary"></i>
+        <span data-i18n="navAiTutor">AI Tutor</span>
+      </button>
+      <button onclick="switchView('syllabus'); toggleMobileMenu()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-eduDark hover:bg-blue-50">
+        <i data-lucide="layers" class="w-4 h-4 text-eduPrimary"></i>
+        <span data-i18n="navSubjects">Subjects & Syllabus</span>
+      </button>
+      <button onclick="switchView('practice'); toggleMobileMenu()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-eduDark hover:bg-blue-50">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-eduPrimary"></i>
+        <span data-i18n="navPractice">Practice & Exams</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="flex-1">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: HOMEPAGE                                          -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="block">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden bg-gradient-to-br from-eduDark via-[#1B498E] to-eduPrimary text-white pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <!-- Decorative Background Shapes -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+          <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white blur-3xl"></div>
+          <div class="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-blue-300 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <!-- NIE Syllabus Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium mb-6">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+            <span data-i18n="heroBadge">Official Sri Lankan G.C.E. A/L Commerce Syllabus Aligned (NIE)</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 leading-tight" data-i18n="heroTitle">
+            Learn Smarter. Achieve Higher.
+          </h1>
+          <p class="max-w-2xl mx-auto text-base sm:text-xl text-blue-100 font-normal mb-8" data-i18n="heroSubtitle">
+            Your Complete A/L Commerce Learning Partner — Ask in Sinhala or English via Text, Photo, or Voice.
+          </p>
+
+          <!-- Prominent Quick AI Question Box -->
+          <div class="max-w-3xl mx-auto bg-white rounded-3xl p-3 sm:p-4 shadow-2xl text-eduText text-left border border-white/40">
+            <!-- Image Preview inside Hero Box (if uploaded) -->
+            <div id="hero-image-preview-wrap" class="hidden mb-3 relative inline-block">
+              <img id="hero-image-preview" src="" alt="Uploaded question preview" class="h-24 w-auto rounded-xl border border-slate-200 object-cover shadow-sm" />
+              <button onclick="clearHeroImage()" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center shadow hover:bg-red-600" title="Remove image">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <textarea
+                id="hero-question-input"
+                rows="2"
+                class="w-full resize-none border-0 focus:ring-0 text-sm sm:text-base text-eduText placeholder-slate-400 p-2 rounded-xl bg-slate-50/70 focus:bg-white transition"
+                placeholder="Type your A/L Commerce question in Sinhala or English... (e.g., ගිණුම්කරණ සමීකරණය කියන්නේ මොකක්ද?)"
+              ></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                <!-- Multimodal Input Buttons -->
+                <div class="flex items-center gap-2">
+                  <!-- Image Upload Button -->
+                  <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-eduLight hover:bg-blue-100 text-eduDark text-xs sm:text-sm font-semibold transition">
+                    <i data-lucide="image-plus" class="w-4 h-4 text-eduPrimary"></i>
+                    <span data-i18n="btnUploadPhoto">Upload Photo</span>
+                    <input type="file" id="hero-image-input" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" onchange="handleHeroImageUpload(event)" />
+                  </label>
+
+                  <!-- Voice Input Button -->
+                  <button type="button" id="hero-voice-btn" onclick="toggleHeroVoiceInput()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-eduLight hover:bg-blue-100 text-eduDark text-xs sm:text-sm font-semibold transition">
+                    <i data-lucide="mic" class="w-4 h-4 text-eduPrimary"></i>
+                    <span id="hero-voice-label" data-i18n="btnVoice">Voice Ask</span>
+                  </button>
+                </div>
+
+                <!-- Submit Button -->
+                <button onclick="submitHeroQuestion()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-eduPrimary to-eduDark hover:opacity-95 text-white font-bold text-sm shadow-md transition">
+                  <span data-i18n="btnAskAi">Ask EduPro AI</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Example Prompts -->
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="text-slate-400 font-medium mr-1" data-i18n="tryAsking">Try asking:</span>
+              <button onclick="quickAskFromHero('ගිණුම්කරණ සමීකරණය කියන්නේ මොකක්ද? උදාහරණ සහිතව පැහැදිලි කරන්න.')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-eduDark font-medium transition">
+                ගිණුම්කරණ සමීකරණය කියන්නේ මොකක්ද?
+              </button>
+              <button onclick="quickAskFromHero('Explain Price Elasticity of Demand with Sri Lankan examples.')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-eduDark font-medium transition">
+                Price Elasticity of Demand
+              </button>
+              <button onclick="quickAskFromHero('කළමනාකරණ කාර්යයන් (Functions of Management) මොනවාද?')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-eduDark font-medium transition">
+                කළමනාකරණ කාර්යයන්
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Core A/L Commerce Subjects Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-10 relative z-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Subject 1: Accounting -->
+          <div onclick="openSubjectSyllabus('accounting')" class="cursor-pointer bg-white rounded-2xl p-6 shadow-card hover:shadow-soft border border-slate-100 hover:border-eduPrimary/40 transition-all group">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-eduPrimary flex items-center justify-center group-hover:bg-eduPrimary group-hover:text-white transition">
+                <i data-lucide="calculator" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-eduDark">16 Units</span>
+            </div>
+            <h3 class="text-lg font-bold text-eduDark group-hover:text-eduPrimary transition" data-i18n="subjAccounting">Accounting</h3>
+            <p class="text-xs font-medium text-slate-500 font-sinhala mb-3">ගිණුම්කරණය (Subject 33)</p>
+            <p class="text-xs text-slate-600 line-clamp-2 mb-4" data-i18n="descAccounting">Double entry, financial statements, partnerships, company accounts & costing.</p>
+            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-eduPrimary h-full rounded-full" style="width: 68%"></div>
+            </div>
+            <div class="flex justify-between items-center mt-2 text-[11px] font-semibold text-slate-500">
+              <span data-i18n="syllabusCoverage">NIE Syllabus</span>
+              <span class="text-eduPrimary flex items-center gap-1"><span data-i18n="explore">Explore</span> <i data-lucide="chevron-right" class="w-3 h-3"></i></span>
+            </div>
+          </div>
+
+          <!-- Subject 2: Business Studies -->
+          <div onclick="openSubjectSyllabus('business')" class="cursor-pointer bg-white rounded-2xl p-6 shadow-card hover:shadow-soft border border-slate-100 hover:border-eduPrimary/40 transition-all group">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
+                <i data-lucide="briefcase" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800">12 Units</span>
+            </div>
+            <h3 class="text-lg font-bold text-eduDark group-hover:text-indigo-600 transition" data-i18n="subjBusiness">Business Studies</h3>
+            <p class="text-xs font-medium text-slate-500 font-sinhala mb-3">ව්‍යාපාර අධ්‍යයනය (Subject 32)</p>
+            <p class="text-xs text-slate-600 line-clamp-2 mb-4" data-i18n="descBusiness">Business environment, entrepreneurship, management, marketing & finance.</p>
+            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-indigo-600 h-full rounded-full" style="width: 75%"></div>
+            </div>
+            <div class="flex justify-between items-center mt-2 text-[11px] font-semibold text-slate-500">
+              <span data-i18n="syllabusCoverage">NIE Syllabus</span>
+              <span class="text-indigo-600 flex items-center gap-1"><span data-i18n="explore">Explore</span> <i data-lucide="chevron-right" class="w-3 h-3"></i></span>
+            </div>
+          </div>
+
+          <!-- Subject 3: Economics -->
+          <div onclick="openSubjectSyllabus('economics')" class="cursor-pointer bg-white rounded-2xl p-6 shadow-card hover:shadow-soft border border-slate-100 hover:border-eduPrimary/40 transition-all group">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                <i data-lucide="trending-up" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800">12 Units</span>
+            </div>
+            <h3 class="text-lg font-bold text-eduDark group-hover:text-emerald-600 transition" data-i18n="subjEconomics">Economics</h3>
+            <p class="text-xs font-medium text-slate-500 font-sinhala mb-3">ආර්ථික විද්‍යාව (Subject 21)</p>
+            <p class="text-xs text-slate-600 line-clamp-2 mb-4" data-i18n="descEconomics">Microeconomics, demand & supply, market structures, macroeconomics & trade.</p>
+            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-emerald-600 h-full rounded-full" style="width: 60%"></div>
+            </div>
+            <div class="flex justify-between items-center mt-2 text-[11px] font-semibold text-slate-500">
+              <span data-i18n="syllabusCoverage">NIE Syllabus</span>
+              <span class="text-emerald-600 flex items-center gap-1"><span data-i18n="explore">Explore</span> <i data-lucide="chevron-right" class="w-3 h-3"></i></span>
+            </div>
+          </div>
+
+          <!-- Subject 4: ICT -->
+          <div onclick="openSubjectSyllabus('ict')" class="cursor-pointer bg-white rounded-2xl p-6 shadow-card hover:shadow-soft border border-slate-100 hover:border-eduPrimary/40 transition-all group">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition">
+                <i data-lucide="cpu" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">13 Units</span>
+            </div>
+            <h3 class="text-lg font-bold text-eduDark group-hover:text-amber-600 transition" data-i18n="subjIct">ICT</h3>
+            <p class="text-xs font-medium text-slate-500 font-sinhala mb-3">තොරතුරු හා සන්නිවේදන තාක්ෂණය (20)</p>
+            <p class="text-xs text-slate-600 line-clamp-2 mb-4" data-i18n="descIct">Data representation, networking, SQL databases, Python programming & web.</p>
+            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-amber-500 h-full rounded-full" style="width: 82%"></div>
+            </div>
+            <div class="flex justify-between items-center mt-2 text-[11px] font-semibold text-slate-500">
+              <span data-i18n="syllabusCoverage">NIE Syllabus</span>
+              <span class="text-amber-600 flex items-center gap-1"><span data-i18n="explore">Explore</span> <i data-lucide="chevron-right" class="w-3 h-3"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Lessons, Practice Questions & Recently Studied Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Column 1: Popular Lessons -->
+          <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-5">
+              <h2 class="text-lg font-bold text-eduDark flex items-center gap-2">
+                <i data-lucide="flame" class="w-5 h-5 text-orange-500"></i>
+                <span data-i18n="popularLessons">Popular A/L Lessons</span>
+              </h2>
+              <button onclick="switchView('syllabus')" class="text-xs font-semibold text-eduPrimary hover:underline" data-i18n="viewAll">View All</button>
+            </div>
+            <div class="space-y-3">
+              <div onclick="quickAskFromHero('Explain Partnership Goodwill adjustments and Revaluation Account in Sri Lankan A/L Accounting with a worked example.')" class="cursor-pointer p-3.5 rounded-xl bg-eduLight hover:bg-blue-100/70 transition flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-eduPrimary bg-white px-2 py-0.5 rounded-md">Accounting • Unit 07</span>
+                  <h4 class="text-sm font-bold text-eduDark mt-1">Partnership Accounts & Goodwill</h4>
+                  <p class="text-xs text-slate-500 font-sinhala">හවුල් ව්‍යාපාර ගිණුම් සහ කීර්තිනාමය ගැලපීම</p>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 shrink-0 mt-1"></i>
+              </div>
+
+              <div onclick="quickAskFromHero('ආර්ථික විද්‍යාවේ ඉල්ලුම් නම්‍යතාව (Price Elasticity of Demand) සහ එහි වර්ග 5 ප්‍රස්ථාර සමඟ පැහැදිලි කරන්න.')" class="cursor-pointer p-3.5 rounded-xl bg-eduLight hover:bg-blue-100/70 transition flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-white px-2 py-0.5 rounded-md">Economics • Unit 02</span>
+                  <h4 class="text-sm font-bold text-eduDark mt-1">ඉල්ලුම් මිල නම්‍යතාව (PED)</h4>
+                  <p class="text-xs text-slate-500">Determinants & Types of Demand Elasticity</p>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 shrink-0 mt-1"></i>
+              </div>
+
+              <div onclick="quickAskFromHero('Explain the 4Ps of Marketing Mix (Product, Price, Place, Promotion) in A/L Business Studies.')" class="cursor-pointer p-3.5 rounded-xl bg-eduLight hover:bg-blue-100/70 transition flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-white px-2 py-0.5 rounded-md">Business Studies • Unit 07</span>
+                  <h4 class="text-sm font-bold text-eduDark mt-1">Marketing Mix (අලෙවිකරණ මිශ්‍රය)</h4>
+                  <p class="text-xs text-slate-500">Product, Price, Place & Promotion Strategies</p>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 shrink-0 mt-1"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Quick Practice Questions -->
+          <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-5">
+              <h2 class="text-lg font-bold text-eduDark flex items-center gap-2">
+                <i data-lucide="help-circle" class="w-5 h-5 text-eduPrimary"></i>
+                <span data-i18n="practiceQuestions">Quick Practice Questions</span>
+              </h2>
+              <button onclick="switchView('practice')" class="text-xs font-semibold text-eduPrimary hover:underline" data-i18n="startExam">Exam Hub</button>
+            </div>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-bold text-eduPrimary">Past Paper MCQ • Accounting</span>
+                  <span class="text-slate-400">2023 A/L</span>
+                </div>
+                <p class="text-xs text-eduText font-medium mb-2.5 font-sinhala">
+                  ව්‍යාපාරයක හිමිකරු විසින් පෞද්ගලික පරිභෝජනය සඳහා රු. 15,000 ක භාණ්ඩ ලබා ගැනීම ගිණුම්කරණ සමීකරණයට බලපාන්නේ කෙසේද?
+                </p>
+                <button onclick="quickAskFromHero('ව්‍යාපාරයක හිමිකරු විසින් පෞද්ගලික පරිභෝජනය සඳහා රු. 15,000 ක භාණ්ඩ ලබා ගැනීම ගිණුම්කරණ සමීකරණයට බලපාන්නේ කෙසේද? පියවරෙන් පියවර පැහැදිලි කරන්න.')" class="text-xs font-bold text-eduPrimary hover:text-eduDark flex items-center gap-1">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> <span data-i18n="solveWithAi">Solve Step-by-Step with AI</span>
+                </button>
+              </div>
+
+              <div class="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-bold text-amber-600">Structured • ICT</span>
+                  <span class="text-slate-400">Unit 07: SQL</span>
+                </div>
+                <p class="text-xs text-eduText font-medium mb-2.5">
+                  Write an SQL query to retrieve student names and marks from the `Commerce_Results` table where `Marks >= 75` ordered descending.
+                </p>
+                <button onclick="quickAskFromHero('Write an SQL query to retrieve student names and marks from the Commerce_Results table where Marks >= 75 ordered descending, and explain each SQL clause for Sri Lankan A/L ICT.')" class="text-xs font-bold text-eduPrimary hover:text-eduDark flex items-center gap-1">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> <span data-i18n="solveWithAi">Solve Step-by-Step with AI</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Recently Studied & Student Progress -->
+          <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-100 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <h2 class="text-lg font-bold text-eduDark flex items-center gap-2">
+                  <i data-lucide="history" class="w-5 h-5 text-emerald-600"></i>
+                  <span data-i18n="recentlyStudied">Recently Studied Topics</span>
+                </h2>
+              </div>
+              <div id="recent-topics-list" class="space-y-2.5">
+                <!-- Dynamically populated from localStorage -->
+              </div>
+            </div>
+
+            <!-- Mini Progress Card -->
+            <div class="mt-6 p-4 rounded-2xl bg-gradient-to-r from-eduDark to-eduPrimary text-white">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-semibold text-blue-100" data-i18n="examReadiness">Exam Practice Readiness</span>
+                <span id="home-accuracy-badge" class="text-xs font-bold bg-white/20 px-2 py-0.5 rounded-full">0% Accuracy</span>
+              </div>
+              <p class="text-sm font-bold mb-3" id="home-progress-text">Start a quick quiz to track your mastery!</p>
+              <button onclick="switchView('practice')" class="w-full py-2 rounded-xl bg-white text-eduDark font-bold text-xs hover:bg-blue-50 transition">
+                <span data-i18n="takePracticeQuiz">Take Practice Quiz</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: AI CHAT ASSISTANT INTERFACE                       -->
+    <!-- ========================================================= -->
+    <section id="view-chat" class="hidden max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-4 sm:py-6">
+      <div class="bg-white rounded-3xl shadow-soft border border-slate-200/80 overflow-hidden flex flex-col md:flex-row h-[calc(100vh-6.5rem)] min-h-[580px]">
+
+        <!-- Left Sidebar: Chat History, Subject Filter & Answer Language -->
+        <aside id="chat-sidebar" class="w-full md:w-72 lg:w-80 bg-slate-50/90 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col shrink-0">
+          <!-- New Chat Button -->
+          <div class="p-4 border-b border-slate-200/80 flex items-center justify-between gap-2">
+            <button onclick="startNewChat()" class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-eduPrimary hover:bg-eduDark text-white font-bold text-sm shadow-sm transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span data-i18n="newChat">New Chat</span>
+            </button>
+            <button onclick="toggleMobileChatSettings()" class="md:hidden p-2.5 rounded-xl bg-white border border-slate-200 text-slate-600" title="Settings">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Collapsible Settings & History on Mobile, Always Open on Desktop -->
+          <div id="chat-sidebar-body" class="hidden md:flex flex-col flex-1 overflow-y-auto p-4 space-y-5">
+            <!-- Subject Context Filter -->
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="subjectContext">Subject Focus</label>
+              <select id="chat-subject-select" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-eduDark focus:border-eduPrimary focus:ring-1 focus:ring-eduPrimary">
+                <option value="All A/L Commerce Subjects">All Commerce Subjects (සියලු විෂයන්)</option>
+                <option value="Accounting (ගිණුම්කරණය)">Accounting (ගිණුම්කරණය)</option>
+                <option value="Business Studies (ව්‍යාපාර අධ්‍යයනය)">Business Studies (ව්‍යාපාර අධ්‍යයනය)</option>
+                <option value="Economics (ආර්ථික විද්‍යාව)">Economics (ආර්ථික විද්‍යාව)</option>
+                <option value="ICT (තොරතුරු හා සන්නිවේදන තාක්ෂණය)">ICT (තොරතුරු තාක්ෂණය)</option>
+              </select>
+            </div>
+
+            <!-- Independent Answer Language Selector -->
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="answerLanguage">AI Answer Language</label>
+              <div class="grid grid-cols-3 gap-1 bg-slate-200/70 p-1 rounded-xl">
+                <button onclick="setAnswerLanguage('auto')" id="ans-lang-auto" class="py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-eduDark shadow-sm transition">
+                  Auto
+                </button>
+                <button onclick="setAnswerLanguage('si')" id="ans-lang-si" class="py-1.5 px-2 rounded-lg text-[11px] font-bold text-slate-600 hover:text-eduDark font-sinhala transition">
+                  සිංහල
+                </button>
+                <button onclick="setAnswerLanguage('en')" id="ans-lang-en" class="py-1.5 px-2 rounded-lg text-[11px] font-bold text-slate-600 hover:text-eduDark transition">
+                  English
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1.5 leading-snug" data-i18n="answerLangHint">
+                Ask in Sinhala and choose English answers (or vice versa) anytime.
+              </p>
+            </div>
+
+            <!-- Conversation History List -->
+            <div class="flex-1 flex flex-col min-h-0">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="chatHistory">Conversation History</span>
+                <button onclick="clearAllHistory()" class="text-[11px] text-slate-400 hover:text-red-500 transition" data-i18n="clear">Clear</button>
+              </div>
+              <div id="chat-history-list" class="space-y-1.5 overflow-y-auto pr-1">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Chat Feed & Multimodal Input Area -->
+        <div class="flex-1 flex flex-col min-w-0 bg-white">
+          <!-- Chat Top Status Bar -->
+          <div class="px-4 sm:px-6 py-3 border-b border-slate-100 flex items-center justify-between bg-white">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-blue-50 text-eduPrimary flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-eduDark leading-tight">EduPro A/L Commerce Tutor</h2>
+                <p class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span data-i18n="nieGrounded">Sri Lankan NIE Syllabus Grounded • Bilingual</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Global TTS Audio Bar (Visible when speaking) -->
+            <div id="tts-active-bar" class="hidden items-center gap-1.5 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+              <span class="text-[11px] font-bold text-eduDark mr-1 flex items-center gap-1">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-eduPrimary animate-pulse"></i> Reading
+              </span>
+              <button onclick="pauseTts()" class="p-1 rounded-full hover:bg-blue-200/70 text-eduDark" title="Pause">
+                <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="resumeTts()" class="p-1 rounded-full hover:bg-blue-200/70 text-eduDark" title="Resume">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="stopTts()" class="p-1 rounded-full hover:bg-red-100 text-red-600" title="Stop">
+                <i data-lucide="square" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Messages Container -->
+          <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 bg-[#FAFBFD]">
+            <!-- Welcome Empty State injected by JS -->
+          </div>
+
+          <!-- Multimodal Chat Input Dock -->
+          <div class="p-3 sm:p-4 bg-white border-t border-slate-200/80">
+            <!-- Image Upload Preview Bar -->
+            <div id="chat-image-preview-container" class="hidden mb-2.5 flex items-center gap-3 p-2.5 rounded-2xl bg-blue-50/70 border border-blue-200/70">
+              <img id="chat-image-preview" src="" alt="Question attachment" class="h-16 w-16 rounded-xl object-cover border border-white shadow-sm" />
+              <div class="flex-1 min-w-0">
+                <p id="chat-image-name" class="text-xs font-bold text-eduDark truncate">question-image.jpg</p>
+                <p class="text-[11px] text-slate-500">AI will extract Sinhala/English text & solve step-by-step</p>
+              </div>
+              <button onclick="clearChatImage()" class="p-1.5 rounded-xl bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 transition" title="Remove Image">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Voice Recording Live Banner -->
+            <div id="voice-recording-banner" class="hidden mb-2.5 flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-red-50 border border-red-200 text-red-700">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-red-500 recording-pulse"></span>
+                <span class="text-xs font-bold" id="voice-status-text">Listening (Sinhala / English)... Speak now</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="voice-lang-select" class="text-xs font-semibold bg-white border border-red-200 rounded-lg px-2 py-1 text-eduDark">
+                  <option value="si-LK">සිංහල (si-LK)</option>
+                  <option value="en-US">English (en-US)</option>
+                </select>
+                <button onclick="stopChatVoiceRecognition()" class="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold hover:bg-red-700">
+                  Done
+                </button>
+              </div>
+            </div>
+
+            <!-- Sample Prompt Chips -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-1 no-scrollbar">
+              <button onclick="fillChatPrompt('ගිණුම්කරණ සමීකරණය කියන්නේ මොකක්ද?')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-eduDark text-[11px] font-medium transition">
+                ගිණුම්කරණ සමීකරණය කියන්නේ මොකක්ද?
+              </button>
+              <button onclick="fillChatPrompt('Explain Price Elasticity of Demand with examples')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-eduDark text-[11px] font-medium transition">
+                Explain Price Elasticity of Demand
+              </button>
+              <button onclick="fillChatPrompt('ව්‍යාපාර පරිසරයේ අභ්‍යන්තර හා බාහිර සාධක මොනවාද?')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-eduDark text-[11px] font-medium transition">
+                ව්‍යාපාර පරිසරය (Business Environment)
+              </button>
+              <button onclick="fillChatPrompt('Convert binary 11010110 to hexadecimal and decimal step by step')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-eduDark text-[11px] font-medium transition">
+                Binary to Hex (ICT)
+              </button>
+            </div>
+
+            <!-- Input Box & Action Buttons -->
+            <div class="flex items-end gap-2 bg-eduLight p-2 rounded-2xl border border-slate-200 focus-within:border-eduPrimary focus-within:bg-white transition">
+              <!-- Upload Image Button -->
+              <label class="cursor-pointer p-2.5 rounded-xl text-slate-600 hover:text-eduPrimary hover:bg-blue-50 transition shrink-0" title="Upload Question Photo (JPG, PNG, WEBP)">
+                <i data-lucide="image-plus" class="w-5 h-5"></i>
+                <input type="file" id="chat-image-input" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" onchange="handleChatImageUpload(event)" />
+              </label>
+
+              <!-- Microphone Voice Input Button -->
+              <button type="button" id="chat-mic-btn" onclick="toggleChatVoiceRecognition()" class="p-2.5 rounded-xl text-slate-600 hover:text-eduPrimary hover:bg-blue-50 transition shrink-0" title="Ask via Voice (Sinhala / English)">
+                <i data-lucide="mic" class="w-5 h-5"></i>
+              </button>
+
+              <!-- Multi-line Textarea -->
+              <textarea
+                id="chat-input"
+                rows="1"
+                oninput="autoResizeTextarea(this)"
+                onkeydown="handleChatKeydown(event)"
+                class="flex-1 bg-transparent border-0 focus:ring-0 text-sm sm:text-base text-eduText placeholder-slate-400 resize-none py-2 max-h-36"
+                placeholder="Ask a question in Sinhala or English, or upload an exam paper photo..."
+              ></textarea>
+
+              <!-- Send Button -->
+              <button id="chat-send-btn" onclick="sendChatMessage()" class="p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-eduPrimary hover:bg-eduDark text-white font-bold text-sm flex items-center gap-1.5 shadow-sm transition shrink-0">
+                <span class="hidden sm:inline" data-i18n="send">Send</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: SUBJECTS & OFFICIAL NIE SYLLABUS EXPLORER         -->
+    <!-- ========================================================= -->
+    <section id="view-syllabus" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-eduDark text-xs font-bold mb-2" data-i18n="nieOfficialBadge">Official Sri Lankan G.C.E. A/L Syllabus (NIE)</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-eduDark" data-i18n="syllabusExplorerTitle">Commerce Stream Subjects & Syllabus</h1>
+        <p class="text-sm text-slate-600 mt-1" data-i18n="syllabusExplorerDesc">Explore official syllabus units, bilingual short notes, key terminology, and past paper model answers.</p>
+      </div>
+
+      <!-- Subject Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-4">
+        <button onclick="renderSyllabusTab('accounting')" id="tab-accounting" class="syllabus-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-eduDark text-white shadow-sm transition flex items-center gap-2">
+          <i data-lucide="calculator" class="w-4 h-4"></i>
+          <span>Accounting (ගිණුම්කරණය)</span>
+        </button>
+        <button onclick="renderSyllabusTab('business')" id="tab-business" class="syllabus-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition flex items-center gap-2">
+          <i data-lucide="briefcase" class="w-4 h-4"></i>
+          <span>Business Studies (ව්‍යාපාර අධ්‍යයනය)</span>
+        </button>
+        <button onclick="renderSyllabusTab('economics')" id="tab-economics" class="syllabus-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition flex items-center gap-2">
+          <i data-lucide="trending-up" class="w-4 h-4"></i>
+          <span>Economics (ආර්ථික විද්‍යාව)</span>
+        </button>
+        <button onclick="renderSyllabusTab('ict')" id="tab-ict" class="syllabus-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition flex items-center gap-2">
+          <i data-lucide="cpu" class="w-4 h-4"></i>
+          <span>ICT (තොරතුරු තාක්ෂණය)</span>
+        </button>
+      </div>
+
+      <!-- Units Accordion Container -->
+      <div id="syllabus-units-container" class="space-y-4">
+        <!-- Dynamically populated -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: PRACTICE & EXAMINATION HUB                        -->
+    <!-- ========================================================= -->
+    <section id="view-practice" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2" data-i18n="examPrepBadge">A/L Examination Preparation</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-eduDark" data-i18n="practiceHubTitle">Practice & Past Paper Hub</h1>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="practiceHubDesc">Attempt MCQs, Structured, and Essay questions with instant bilingual explanations and progress tracking.</p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="practice-subject-filter" onchange="renderPracticeQuestions()" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-eduDark shadow-sm">
+            <option value="all">All Subjects (සියලු විෂයන්)</option>
+            <option value="accounting">Accounting (ගිණුම්කරණය)</option>
+            <option value="business">Business Studies (ව්‍යාපාර අධ්‍යයනය)</option>
+            <option value="economics">Economics (ආර්ථික විද්‍යාව)</option>
+            <option value="ict">ICT (තොරතුරු තාක්ෂණය)</option>
+          </select>
+
+          <select id="practice-type-filter" onchange="renderPracticeQuestions()" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-eduDark shadow-sm">
+            <option value="all">All Question Types</option>
+            <option value="mcq">Part I: MCQ Questions</option>
+            <option value="structured">Part II: Structured & Essay</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Left 2 Columns: Interactive Questions List -->
+        <div id="practice-questions-list" class="lg:col-span-2 space-y-5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Right Column: Student Progress Tracker -->
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-100 sticky top-24">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold text-eduDark flex items-center gap-2">
+                <i data-lucide="bar-chart-3" class="w-5 h-5 text-eduPrimary"></i>
+                <span data-i18n="progressTracker">Student Progress Tracker</span>
+              </h3>
+              <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-red-500 font-medium">Reset</button>
+            </div>
+
+            <!-- Overall Stats Grid -->
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <div class="p-3.5 rounded-2xl bg-eduLight text-center">
+                <span id="stat-attempted" class="block text-2xl font-extrabold text-eduDark">0</span>
+                <span class="text-[11px] font-semibold text-slate-500" data-i18n="statAttempted">Attempted</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-50 text-center">
+                <span id="stat-accuracy" class="block text-2xl font-extrabold text-emerald-700">0%</span>
+                <span class="text-[11px] font-semibold text-emerald-700" data-i18n="statAccuracy">Accuracy</span>
+              </div>
+            </div>
+
+            <!-- Subject Mastery Bars -->
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3" data-i18n="subjectMastery">Subject Mastery</h4>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-eduDark">Accounting (ගිණුම්කරණය)</span>
+                  <span id="mastery-accounting-pct" class="text-eduPrimary">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                  <div id="mastery-accounting-bar" class="bg-eduPrimary h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-eduDark">Business Studies (ව්‍යාපාර)</span>
+                  <span id="mastery-business-pct" class="text-indigo-600">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                  <div id="mastery-business-bar" class="bg-indigo-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-eduDark">Economics (ආර්ථික විද්‍යාව)</span>
+                  <span id="mastery-economics-pct" class="text-emerald-600">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                  <div id="mastery-economics-bar" class="bg-emerald-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-eduDark">ICT (තොරතුරු තාක්ෂණය)</span>
+                  <span id="mastery-ict-pct" class="text-amber-600">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                  <div id="mastery-ict-bar" class="bg-amber-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="bg-eduDark text-white mt-auto border-t border-blue-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-eduPrimary flex items-center justify-center text-white">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xl font-extrabold tracking-tight">Edu<span class="text-blue-300">Pro</span></span>
+          </div>
+          <p class="text-sm text-blue-200 max-w-md leading-relaxed" data-i18n="footerDesc">
+            Empowering Sri Lankan G.C.E. Advanced Level Commerce students with accurate, bilingual (Sinhala & English) AI tutoring grounded in the official NIE syllabus.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-300 mb-3" data-i18n="footerSubjects">A/L Commerce Subjects</h4>
+          <ul class="space-y-2 text-sm text-blue-100">
+            <li><button onclick="openSubjectSyllabus('accounting')" class="hover:text-white transition">Accounting (ගිණුම්කරණය)</button></li>
+            <li><button onclick="openSubjectSyllabus('business')" class="hover:text-white transition">Business Studies (ව්‍යාපාර අධ්‍යයනය)</button></li>
+            <li><button onclick="openSubjectSyllabus('economics')" class="hover:text-white transition">Economics (ආර්ථික විද්‍යාව)</button></li>
+            <li><button onclick="openSubjectSyllabus('ict')" class="hover:text-white transition">ICT (තොරතුරු තාක්ෂණය)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-300 mb-3" data-i18n="footerTools">Platform Tools</h4>
+          <ul class="space-y-2 text-sm text-blue-100">
+            <li><button onclick="switchView('chat')" class="hover:text-white transition">Multimodal AI Tutor (Text/Photo/Voice)</button></li>
+            <li><button onclick="switchView('syllabus')" class="hover:text-white transition">NIE Official Syllabus Explorer</button></li>
+            <li><button onclick="switchView('practice')" class="hover:text-white transition">Past Paper & MCQ Practice Hub</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-blue-800/60 flex flex-col sm:flex-row items-center justify-between text-xs text-blue-300 gap-2">
+        <p>© 2026 EduPro Sri Lanka. Designed for G.C.E. A/L Commerce Students.</p>
+        <p>Aligned with National Institute of Education (NIE) Sri Lanka Syllabus.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    // ===========================================================
+    // 1. BILINGUAL DICTIONARY (ENGLISH & SINHALA UI STRINGS)
+    // ===========================================================
+    const I18N = {
+      en: {
+        streamCommerce: "A/L Commerce",
+        selectStream: "Select A/L Stream",
+        navHome: "Home",
+        navAiTutor: "AI Tutor",
+        navSubjects: "Subjects & Syllabus",
+        navPractice: "Practice & Exams",
+        heroBadge: "Official Sri Lankan G.C.E. A/L Commerce Syllabus Aligned (NIE)",
+        heroTitle: "Learn Smarter. Achieve Higher.",
+        heroSubtitle: "Your Complete A/L Commerce Learning Partner — Ask in Sinhala or English via Text, Photo, or Voice.",
+        btnUploadPhoto: "Upload Photo",
+        btnVoice: "Voice Ask",
+        btnAskAi: "Ask EduPro AI",
+        tryAsking: "Try asking:",
+        subjAccounting: "Accounting",
+        descAccounting: "Double entry, financial statements, partnerships, company accounts & costing.",
+        subjBusiness: "Business Studies",
+        descBusiness: "Business environment, entrepreneurship, management, marketing & finance.",
+        subjEconomics: "Economics",
+        descEconomics: "Microeconomics, demand & supply, market structures, macroeconomics & trade.",
+        subjIct: "ICT",
+        descIct: "Data representation, networking, SQL databases, Python programming & web.",
+        syllabusCoverage: "NIE Syllabus",
+        explore: "Explore",
+        popularLessons: "Popular A/L Lessons",
+        viewAll: "View All",
+        practiceQuestions: "Quick Practice Questions",
+        startExam: "Exam Hub",
+        solveWithAi: "Solve Step-by-Step with AI",
+        recentlyStudied: "Recently Studied Topics",
+        examReadiness: "Exam Practice Readiness",
+        takePracticeQuiz: "Take Practice Quiz",
+        newChat: "New Chat",
+        subjectContext: "Subject Focus",
+        answerLanguage: "AI Answer Language",
+        answerLangHint: "Ask in Sinhala and choose English answers (or vice versa) anytime.",
+        chatHistory: "Conversation History",
+        clear: "Clear",
+        nieGrounded: "Sri Lankan NIE Syllabus Grounded • Bilingual",
+        send: "Send",
+        nieOfficialBadge: "Official Sri Lankan G.C.E. A/L Syllabus (NIE)",
+        syllabusExplorerTitle: "Commerce Stream Subjects & Syllabus",
+        syllabusExplorerDesc: "Explore official syllabus units, bilingual short notes, key terminology, and past paper model answers.",
+        examPrepBadge: "A/L Examination Preparation",
+        practiceHubTitle: "Practice & Past Paper Hub",
+        practiceHubDesc: "Attempt MCQs, Structured, and Essay questions with instant bilingual explanations and progress tracking.",
+        progressTracker: "Student Progress Tracker",
+        statAttempted: "Attempted",
+        statAccuracy: "Accuracy",
+        subjectMastery: "Subject Mastery",
+        footerDesc: "Empowering Sri Lankan G.C.E. Advanced Level Commerce students with accurate, bilingual (Sinhala & English) AI tutoring grounded in the official NIE syllabus.",
+        footerSubjects: "A/L Commerce Subjects",
+        footerTools: "Platform Tools"
+      },
+      si: {
+        streamCommerce: "උ/පෙළ වාණිජ අංශය",
+        selectStream: "විෂය ධාරාව තෝරන්න",
+        navHome: "මුල් පිටුව",
+        navAiTutor: "AI ගුරුවරයා",
+        navSubjects: "විෂය නිර්දේශය",
+        navPractice: "ප්‍රශ්න හා විභාග",
+        heroBadge: "ශ්‍රී ලංකා අ.පො.ස. (උසස් පෙළ) වාණිජ විෂය නිර්දේශයට අනුකූලයි (NIE)",
+        heroTitle: "බුද්ධිමත්ව ඉගෙන ගන්න. ඉහළින්ම ජය ගන්න.",
+        heroSubtitle: "ඔබේ සම්පූර්ණ උසස් පෙළ වාණිජ ඉගෙනුම් සහකරු — සිංහලෙන් හෝ ඉංග්‍රීසියෙන් Type කර, ඡායාරූප හෝ කටහඬ මගින් ප්‍රශ්න අසන්න.",
+        btnUploadPhoto: "ඡායාරූපයක් එක් කරන්න",
+        btnVoice: "කටහඬින් අසන්න",
+        btnAskAi: "EduPro AI වෙතින් අසන්න",
+        tryAsking: "උදාහරණ ප්‍රශ්න:",
+        subjAccounting: "ගිණුම්කරණය",
+        descAccounting: "ද්විත්ව සටහන්, මූල්‍ය ප්‍රකාශන, හවුල් ව්‍යාපාර, සමාගම් ගිණුම් සහ පිරිවැය ගිණුම්කරණය.",
+        subjBusiness: "ව්‍යාපාර අධ්‍යයනය",
+        descBusiness: "ව්‍යාපාර පරිසරය, ව්‍යවසායකත්වය, කළමනාකරණය, අලෙවිකරණය සහ මූල්‍ය කළමනාකරණය.",
+        subjEconomics: "ආර්ථික විද්‍යාව",
+        descEconomics: "ක්ෂුද්‍ර ආර්ථික විද්‍යාව, ඉල්ලුම හා සැපයුම, වෙළඳපොළ ව්‍යුහයන් සහ සාර්ව ආර්ථික විද්‍යාව.",
+        subjIct: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
+        descIct: "දත්ත නිරූපණය, පරිගණක ජාල, SQL දත්ත සමුදායන්, Python ක්‍රමලේඛනය සහ වෙබ් නිර්මාණය.",
+        syllabusCoverage: "NIE විෂය නිර්දේශය",
+        explore: "පිවිසෙන්න",
+        popularLessons: "ජනප්‍රිය උ/පෙළ පාඩම්",
+        viewAll: "සියල්ල බලන්න",
+        practiceQuestions: "පුහුණු ප්‍රශ්න",
+        startExam: "විභාග මධ්‍යස්ථානය",
+        solveWithAi: "AI සමඟ පියවරෙන් පියවර විසඳන්න",
+        recentlyStudied: "මෑතකදී අධ්‍යයනය කළ මාතෘකා",
+        examReadiness: "විභාග පුහුණු සූදානම",
+        takePracticeQuiz: "ප්‍රශ්නාවලියට පිවිසෙන්න",
+        newChat: "නව සංවාදයක්",
+        subjectContext: "විෂය තෝරාගැනීම",
+        answerLanguage: "AI පිළිතුරු භාෂාව",
+        answerLangHint: "සිංහලෙන් අසා ඉංග්‍රීසි පිළිතුරු (හෝ ඉංග්‍රීසියෙන් අසා සිංහල පිළිතුරු) ලබා ගත හැක.",
+        chatHistory: "පෙර සංවාද",
+        clear: "මකන්න",
+        nieGrounded: "NIE විෂය නිර්දේශයට අනුකූලයි • ද්විභාෂා සහාය",
+        send: "යවන්න",
+        nieOfficialBadge: "නිල ශ්‍රී ලංකා අ.පො.ස. (උ/පෙළ) විෂය නිර්දේශය (NIE)",
+        syllabusExplorerTitle: "වාණිජ විෂය ධාරාවේ විෂය නිර්දේශය",
+        syllabusExplorerDesc: "නිල විෂය ඒකක, කෙටි සටහන්, ද්විභාෂා පාරිභාෂික වචන සහ පසුගිය විභාග ආදර්ශ පිළිතුරු අධ්‍යයනය කරන්න.",
+        examPrepBadge: "උසස් පෙළ විභාග පෙරහුරුව",
+        practiceHubTitle: "පුහුණු හා පසුගිය විභාග මධ්‍යස්ථානය",
+        practiceHubDesc: "බහුවරණ (MCQ), ව්‍යුහගත සහ රචනා ප්‍රශ්නවලට පිළිතුරු සපයා ක්ෂණික පැහැදිලි කිරීම් ලබා ගන්න.",
+        progressTracker: "ශිෂ්‍ය ප්‍රගති වාර්තාව",
+        statAttempted: "උත්සාහ කළ ප්‍රශ්න",
+        statAccuracy: "නිරවද්‍යතාව",
+        subjectMastery: "විෂය ප්‍රගතිය",
+        footerDesc: "ශ්‍රී ලංකා අ.පො.ස. උසස් පෙළ වාණිජ සිසුන් සඳහා නිල NIE විෂය නිර්දේශයට අනුකූලව සිංහල හා ඉංග්‍රීසි මාධ්‍යයෙන් AI ඉගෙනුම් සහාය ලබා දෙයි.",
+        footerSubjects: "උ/පෙළ වාණිජ විෂයන්",
+        footerTools: "වේදිකා මෙවලම්"
+      }
+    };
+
+    // ===========================================================
+    // 2. OFFICIAL SRI LANKAN NIE SYLLABUS DATA
+    // ===========================================================
+    const SYLLABUS_DATA = {
+      accounting: [
+        {
+          unit: "Unit 01",
+          titleEn: "Introduction to Accounting",
+          titleSi: "ගිණුම්කරණය හැඳින්වීම",
+          notes: "Accounting is an information system that identifies, measures, records, and communicates economic events of an organization to interested stakeholders (internal & external users). Governed in Sri Lanka by LKAS & SLFRS issued by CA Sri Lanka.",
+          terms: [
+            { en: "Stakeholders", si: "ඇල්මැති පාර්ශ්ව" },
+            { en: "Financial Accounting", si: "මූල්‍ය ගිණුම්කරණය" },
+            { en: "Management Accounting", si: "කළමනාකරණ ගිණුම්කරණය" }
+          ],
+          pastQuestion: "State four qualitative characteristics of useful financial information according to the Conceptual Framework.",
+          modelAnswer: "1. Fundamental: Relevance (අදාළත්වය) and Faithful Representation (විශ්වාසනීය නිරූපණය). 2. Enhancing: Comparability (සංසන්දනාත්මක බව), Verifiability (සත්‍යාපනය කළ හැකි බව), Timeliness (කාලීන බව), and Understandability (තේරුම් ගත හැකි බව)."
+        },
+        {
+          unit: "Unit 02 & 03",
+          titleEn: "Accounting Equation & Double Entry System",
+          titleSi: "ගිණුම්කරණ සමීකරණය සහ ද්විත්ව සටහන් ක්‍රමය",
+          notes: "Basic Accounting Equation: Assets = Equity + Liabilities (වත්කම් = හිමිකම + වගකීම්). Expanded Equation: Assets = Capital + (Income - Expenses) - Drawings + Liabilities. Every transaction has a dual effect (Debit & Credit).",
+          terms: [
+            { en: "Assets", si: "වත්කම්" },
+            { en: "Liabilities", si: "වගකීම්" },
+            { en: "Equity / Capital", si: "හිමිකම / ප්‍රාග්ධනය" },
+            { en: "Drawings", si: "ගැනිලි" }
+          ],
+          pastQuestion: "Purchased goods on credit for Rs. 50,000 and sold half of them for Rs. 35,000 cash. Show the net impact on the Accounting Equation.",
+          modelAnswer: "1. Credit purchase: Inventory (+50,000) = Trade Payables (+50,000).\n2. Cash sale of half (Cost Rs. 25,000): Cash (+35,000), Inventory (-25,000) = Equity/Profit (+10,000).\nNet Impact: Assets +60,000 = Equity +10,000 + Liabilities +50,000."
+        },
+        {
+          unit: "Unit 04 & 05",
+          titleEn: "Prime Entry Books, Trial Balance & Rectification of Errors",
+          titleSi: "මූලික සටහන් පොත්, ශේෂ පිරික්සුම සහ වැරදි නිවැරදි කිරීම",
+          notes: "Prime entry books include Cash Book, Petty Cash Book (Imprest system), Purchases Journal, Sales Journal, Return Inwards/Outwards Journals, and General Journal. Errors not affecting Trial Balance agreement include Error of Omission, Commission, Principle, Original Entry, and Compensating Errors.",
+          terms: [
+            { en: "Trial Balance", si: "ශේෂ පිරික්සුම" },
+            { en: "Suspense Account", si: "අවිනිශ්චිත ගිණුම" },
+            { en: "Imprest System", si: "අග්‍රිම ක්‍රමය" }
+          ],
+          pastQuestion: "Credit purchase of office equipment for Rs. 80,000 was debited to the Purchases Account. Give the journal entry to rectify this error.",
+          modelAnswer: "Office Equipment Account Dr. Rs. 80,000\n   Purchases Account Cr. Rs. 80,000\n(Being rectification of Error of Principle)"
+        },
+        {
+          unit: "Unit 06",
+          titleEn: "Financial Statements of Sole Proprietorships (LKAS 01)",
+          titleSi: "තනි පුද්ගල ව්‍යාපාරවල මූල්‍ය ප්‍රකාශන",
+          notes: "Includes Statement of Profit or Loss and Other Comprehensive Income, and Statement of Financial Position, incorporating year-end adjustments: accrued expenses, prepayments, depreciation (LKAS 16), allowance for doubtful debts, and inventory valuation at lower of cost or NRV (LKAS 02).",
+          terms: [
+            { en: "Depreciation", si: "ක්ෂය වීම" },
+            { en: "Net Realizable Value (NRV)", si: "ශුද්ධ උපලබ්ධි අගය" },
+            { en: "Accrued Expenses", si: "උපචිත වියදම්" }
+          ],
+          pastQuestion: "How is closing inventory valued according to LKAS 02?",
+          modelAnswer: "According to LKAS 02 (Inventories), inventory must be valued at the lower of Cost (පිරිවැය) and Net Realizable Value (ශුද්ධ උපලබ්ධි අගය)."
+        },
+        {
+          unit: "Unit 07 & 08",
+          titleEn: "Partnership Accounts & Limited Liability Company Accounts",
+          titleSi: "හවුල් ව්‍යාපාර ගිණුම් සහ සීමිත පොදු සමාගම් ගිණුම්",
+          notes: "Partnerships are governed by the Partnership Ordinance of 1890 (Section 24 applies in absence of agreement: equal profit sharing, no interest on capital, 5% p.a. interest on partner loans). Company accounts cover share issues, reserves, and financial statements.",
+          terms: [
+            { en: "Goodwill", si: "කීර්තිනාමය" },
+            { en: "Revaluation Account", si: "ප්‍රත්‍යාගණන ගිණුම" },
+            { en: "Stated Capital", si: "ප්‍රකාශිත ප්‍රාග්ධනය" }
+          ],
+          pastQuestion: "State three provisions of Section 24 of the Partnership Ordinance of 1890 when there is no partnership agreement.",
+          modelAnswer: "1. Profits and losses are shared equally.\n2. Partners are not entitled to interest on capital or salaries.\n3. Partners are entitled to 5% per annum interest on loans/advances made beyond agreed capital."
+        },
+        {
+          unit: "Unit 11 - 16",
+          titleEn: "Cost & Management Accounting (Break-even, Ratios & Budgeting)",
+          titleSi: "පිරිවැය හා කළමනාකරණ ගිණුම්කරණය",
+          notes: "Covers Cost classification, Overhead absorption, Marginal Costing (Contribution = Sales - Variable Cost; BEP Units = Fixed Cost / Contribution per unit), Accounting Ratios (Liquidity, Profitability, Efficiency), and Capital Budgeting (NPV, Payback Period).",
+          terms: [
+            { en: "Break-Even Point (BEP)", si: "සමච්ඡේද ලක්ෂ්‍යය" },
+            { en: "Contribution", si: "දායකත්වය" },
+            { en: "Net Present Value (NPV)", si: "ශුද්ධ වර්තමාන අගය" }
+          ],
+          pastQuestion: "Fixed Cost = Rs. 120,000, Selling Price = Rs. 50, Variable Cost = Rs. 30. Calculate BEP in units and value.",
+          modelAnswer: "Contribution per unit = 50 - 30 = Rs. 20.\nBEP (Units) = 120,000 / 20 = 6,000 units.\nBEP (Value) = 6,000 × Rs. 50 = Rs. 300,000."
+        }
+      ],
+      business: [
+        {
+          unit: "Unit 01 & 02",
+          titleEn: "Foundations of Business & Business Environment",
+          titleSi: "ව්‍යාපාර පදනම සහ ව්‍යාපාර පරිසරය",
+          notes: "Business involves producing/distributing goods & services to satisfy human needs and wants. Business environment comprises Internal Environment (owners, managers, employees, culture) and External Environment (Task/Micro & Macro/PESTEL factors).",
+          terms: [
+            { en: "Needs & Wants", si: "අවශ්‍යතා සහ වුවමනා" },
+            { en: "Internal Environment", si: "අභ්‍යන්තර පරිසරය" },
+            { en: "Macro Environment", si: "සාර්ව පරිසරය" }
+          ],
+          pastQuestion: "Distinguish between Task Environment (ආසන්න පරිසරය) and Macro Environment (සාර්ව පරිසරය).",
+          modelAnswer: "Task environment consists of external forces directly interacting with the business (Customers, Suppliers, Competitors, Intermediaries). Macro environment consists of broader societal forces affecting all businesses (Political, Economic, Social, Technological, Environmental, Legal)."
+        },
+        {
+          unit: "Unit 03 & 04",
+          titleEn: "Business Organizations & Entrepreneurship",
+          titleSi: "ව්‍යාපාර සංවිධාන සහ ව්‍යවසායකත්වය",
+          notes: "Private sector organizations: Sole Proprietorships, Partnerships, Incorporated Companies (Companies Act No. 07 of 2007), Cooperatives. Entrepreneurship focuses on innovation, risk-taking, and opportunity identification.",
+          terms: [
+            { en: "Limited Liability", si: "සීමිත වගකීම" },
+            { en: "Entrepreneurship", si: "ව්‍යවසායකත්වය" },
+            { en: "Legal Personality", si: "නෛතික පුද්ගලභාවය" }
+          ],
+          pastQuestion: "Mention four characteristics of an Incorporated Company under Sri Lanka Companies Act No. 07 of 2007.",
+          modelAnswer: "1. Separate legal personality.\n2. Limited liability of shareholders.\n3. Perpetual succession (අඛණ්ඩ පැවැත්ම).\n4. Ability to sue and be sued in its own name."
+        },
+        {
+          unit: "Unit 05 & 06",
+          titleEn: "Management Functions & Operations Management",
+          titleSi: "කළමනාකරණ කාර්යයන් සහ මෙහෙයුම් කළමනාකරණය",
+          notes: "Management process involves Planning (සැලසුම්කරණය), Organizing (සංවිධානකරණය), Leading (මෙහෙයවීම), and Controlling (පාලනය). Operations management covers production methods (Job, Batch, Flow), quality control, and inventory management (EOQ).",
+          terms: [
+            { en: "Planning", si: "සැලසුම්කරණය" },
+            { en: "Organizing", si: "සංවිධානකරණය" },
+            { en: "Controlling", si: "පාලනය" }
+          ],
+          pastQuestion: "Explain the relationship between Planning and Controlling in management.",
+          modelAnswer: "Planning sets organizational goals and standards, while Controlling measures actual performance against those planned standards and takes corrective action. Thus, planning is the basis for control, and control ensures plans succeed."
+        },
+        {
+          unit: "Unit 07 & 08",
+          titleEn: "Marketing Management & Financial Management",
+          titleSi: "අලෙවිකරණ කළමනාකරණය සහ මූල්‍ය කළමනාකරණය",
+          notes: "Marketing focuses on customer satisfaction via STP (Segmentation, Targeting, Positioning) and the 4Ps (Product, Price, Place, Promotion). Financial management involves investment decisions, financing decisions, and working capital management, plus Colombo Stock Exchange (CSE) operations.",
+          terms: [
+            { en: "Marketing Mix", si: "අලෙවිකරණ මිශ්‍රය" },
+            { en: "Market Segmentation", si: "වෙළඳපොළ ඛණ්ඩනය" },
+            { en: "Colombo Stock Exchange", si: "කොළඹ කොටස් වෙළඳපොළ" }
+          ],
+          pastQuestion: "List the four elements of the Marketing Mix (4Ps) and give one sub-variable for each.",
+          modelAnswer: "1. Product (නිෂ්පාදිතය) - Brand, Packaging.\n2. Price (මිල) - Discounts, Credit terms.\n3. Place (ස්ථානය) - Distribution channels, Transport.\n4. Promotion (ප්‍රවර්ධනය) - Advertising, Sales promotion."
+        }
+      ],
+      economics: [
+        {
+          unit: "Unit 01",
+          titleEn: "Basic Economic Concepts & Production Possibility Curve (PPC)",
+          titleSi: "මූලික ආර්ථික විද්‍යා සංකල්ප සහ නිෂ්පාදන හැකියා මායිම් වක්‍රය",
+          notes: "Scarcity (හිඟකම) arises from unlimited human wants and limited resources (Land, Labour, Capital, Entrepreneurship). Scarcity forces choice, creating Opportunity Cost (ආවස්ථික පිරිවැය). PPC illustrates scarcity, choice, opportunity cost, and economic growth.",
+          terms: [
+            { en: "Scarcity", si: "හිඟකම" },
+            { en: "Opportunity Cost", si: "ආවස්ථික පිරිවැය" },
+            { en: "Production Possibility Curve", si: "නිෂ්පාදන හැකියා මායිම් වක්‍රය" }
+          ],
+          pastQuestion: "Why is the Production Possibility Curve (PPC) typically concave to the origin?",
+          modelAnswer: "Because of Increasing Opportunity Cost (වැඩිවන ආවස්ථික පිරිවැය නීතිය), which occurs as resources are not equally efficient in producing all goods."
+        },
+        {
+          unit: "Unit 02 & 03",
+          titleEn: "Demand, Supply, Elasticity & Government Intervention",
+          titleSi: "ඉල්ලුම, සැපයුම, නම්‍යතාව සහ රජයේ මැදිහත්වීම",
+          notes: "Law of Demand & Supply, Market Equilibrium, Price Elasticity of Demand (PED = %ΔQd / %ΔP), Cross & Income Elasticity, Price Ceiling (Maximum Price), Price Floor (Minimum Guaranteed Price), Specific Taxes & Subsidies.",
+          terms: [
+            { en: "Market Equilibrium", si: "වෙළඳපොළ සමතුලිතතාව" },
+            { en: "Price Elasticity of Demand", si: "ඉල්ලුම් මිල නම්‍යතාව" },
+            { en: "Price Ceiling", si: "උපරිම මිල පාලනය" }
+          ],
+          pastQuestion: "What is the economic consequence of imposing an effective Maximum Price (Price Ceiling) below the equilibrium price?",
+          modelAnswer: "It creates Excess Demand (Shortage) in the market, leading to queues, black markets (කළු කඩ), rationing, and a deadweight welfare loss."
+        },
+        {
+          unit: "Unit 04 & 05",
+          titleEn: "Production Costs & Market Structures",
+          titleSi: "නිෂ්පාදන පිරිවැය සහ වෙළඳපොළ ව්‍යුහයන්",
+          notes: "Short-run production (Law of Diminishing Marginal Returns), Cost curves (TFC, TVC, TC, AFC, AVC, ATC, MC). Four Market Structures: Perfect Competition, Monopoly, Monopolistic Competition, and Oligopoly.",
+          terms: [
+            { en: "Perfect Competition", si: "පූර්ණ තරගය" },
+            { en: "Monopoly", si: "ඒකාධිකාරය" },
+            { en: "Oligopoly", si: "කතිපයාධිකාරය" }
+          ],
+          pastQuestion: "State the profit-maximizing condition for a firm in any market structure.",
+          modelAnswer: "Marginal Revenue equals Marginal Cost (MR = MC), provided the MC curve cuts the MR curve from below."
+        },
+        {
+          unit: "Unit 06 - 12",
+          titleEn: "Macroeconomics, Money & Banking, Public Finance & International Trade",
+          titleSi: "සාර්ව ආර්ථික විද්‍යාව, මුදල් හා බැංකු, රාජ්‍ය මූල්‍ය සහ ජාත්‍යන්තර වෙළඳාම",
+          notes: "National Income accounting (GDP, GNP), Macroeconomic equilibrium (AD-AS), Functions of Money & Central Bank of Sri Lanka (CBSL) monetary policy tools, Fiscal policy, Balance of Payments (BOP), and Exchange Rates.",
+          terms: [
+            { en: "Gross Domestic Product (GDP)", si: "දළ දේශීය නිෂ්පාදිතය" },
+            { en: "Monetary Policy", si: "මූල්‍ය ප්‍රතිපත්තිය" },
+            { en: "Balance of Payments", si: "ගෙවුම් ශේෂ ලේඛනය" }
+          ],
+          pastQuestion: "Name three quantitative monetary policy instruments used by the Central Bank of Sri Lanka (CBSL).",
+          modelAnswer: "1. Policy Interest Rates (SDFR & SLFR).\n2. Statutory Reserve Ratio (SRR - ව්‍යවස්ථාපිත සංචිත අනුපාතය).\n3. Open Market Operations (OMO - විවෘත වෙළඳපොළ කටයුතු)."
+        }
+      ],
+      ict: [
+        {
+          unit: "Unit 01 - 03",
+          titleEn: "Data Representation, Number Systems & Logic Gates",
+          titleSi: "දත්ත නිරූපණය, සංඛ්‍යා පද්ධති සහ තාර්කික ද්වාර",
+          notes: "Binary, Octal, Decimal, Hexadecimal conversions, Two's Complement for signed integers, ASCII & Unicode, Boolean Algebra, De Morgan's Laws, and Combinational Logic Circuits (AND, OR, NOT, NAND, NOR, XOR).",
+          terms: [
+            { en: "Two's Complement", si: "දෙකේ අනුපූරකය" },
+            { en: "Logic Gates", si: "තාර්කික ද්වාර" },
+            { en: "Boolean Algebra", si: "බූලීය වීජ ගණිතය" }
+          ],
+          pastQuestion: "Represent -18 in an 8-bit Two's Complement binary format.",
+          modelAnswer: "+18 in 8-bit binary = 00010010.\nOne's complement (invert bits) = 11101101.\nAdd 1 = 11101110."
+        },
+        {
+          unit: "Unit 04 - 06",
+          titleEn: "Operating Systems, Computer Networking & Internet",
+          titleSi: "මෙහෙයුම් පද්ධති සහ පරිගණක ජාලකරණය",
+          notes: "OS process management (PCB, process states), memory management (paging, virtual memory), file systems. OSI 7-layer model, TCP/IP suite, IPv4 subnetting, DNS, DHCP, HTTP/HTTPS, and network security.",
+          terms: [
+            { en: "Virtual Memory", si: "අතථ්‍ය මතකය" },
+            { en: "Subnet Mask", si: "උපජාල ආවරණය" },
+            { en: "OSI Reference Model", si: "OSI යොමු ආකෘතිය" }
+          ],
+          pastQuestion: "What is the purpose of DNS (Domain Name System) in computer networking?",
+          modelAnswer: "DNS translates human-readable domain names (e.g., www.nie.lk) into machine-readable IP addresses so browsers can load Internet resources."
+        },
+        {
+          unit: "Unit 07",
+          titleEn: "Database Management Systems (ER Diagrams & SQL)",
+          titleSi: "දත්ත සමුදාය කළමනාකරණ පද්ධති (ER සටහන් සහ SQL)",
+          notes: "Relational model, Primary Key, Foreign Key, Candidate Key, Normalization (1NF, 2NF, 3NF) to eliminate data redundancy and anomalies, ER Diagrams, and SQL DDL/DML commands (CREATE, SELECT, INSERT, UPDATE, JOIN).",
+          terms: [
+            { en: "Primary Key", si: "ප්‍රාථමික යතුර" },
+            { en: "Normalization", si: "ප්‍රමතකරණය" },
+            { en: "Referential Integrity", si: "යොමු අඛණ්ඩතාව" }
+          ],
+          pastQuestion: "What condition must a relation satisfy to be in Third Normal Form (3NF)?",
+          modelAnswer: "The relation must be in Second Normal Form (2NF) and must have no Transitive Functional Dependencies (non-key attributes must not depend on other non-key attributes)."
+        },
+        {
+          unit: "Unit 08 - 13",
+          titleEn: "Python Programming, Web Development (HTML/CSS/JS/PHP) & E-Commerce",
+          titleSi: "Python ක්‍රමලේඛනය, වෙබ් සංවර්ධනය සහ විද්‍යුත් වාණිජ්‍යය",
+          notes: "Control structures (sequence, selection, iteration), Python lists, tuples, dictionaries, functions, file handling. HTML5 forms, CSS styling, PHP-MySQL connectivity, and E-Commerce business models (B2B, B2C, C2C).",
+          terms: [
+            { en: "Iteration / Loops", si: "පුනර්කරණය" },
+            { en: "Dictionary (Python)", si: "ශබ්දකෝෂ දත්ත ව්‍යුහය" },
+            { en: "E-Commerce", si: "විද්‍යුත් වාණිජ්‍යය" }
+          ],
+          pastQuestion: "What is the output of the Python code: `nums = [2, 4, 6, 8]; print(nums[1:3])`?",
+          modelAnswer: "`[4, 6]` (List slicing starts at index 1 inclusive and stops before index 3)."
+        }
+      ]
+    };
+
+    // ===========================================================
+    // 3. PRACTICE & PAST PAPER QUESTIONS DATABASE
+    // ===========================================================
+    const PRACTICE_QUESTIONS = [
+      {
+        id: "q1",
+        subject: "accounting",
+        subjectLabel: "Accounting (ගිණුම්කරණය)",
+        type: "mcq",
+        year: "A/L Past Paper Style • Unit 02",
+        question: "ව්‍යාපාරයක හිමිකරු විසින් පෞද්ගලික පරිභෝජනය සඳහා රු. 25,000 ක භාණ්ඩ ලබා ගන්නා ලදී. මෙම ගනුදෙනුව ගිණුම්කරණ සමීකරණයට බලපාන්නේ කෙසේද?\n(The owner took goods worth Rs. 25,000 for personal use. How does this affect the accounting equation?)",
+        options: [
+          "වත්කම් රු. 25,000 කින් අඩු වී වගකීම් රු. 25,000 කින් අඩු වේ.",
+          "වත්කම් රු. 25,000 කින් අඩු වී හිමිකම රු. 25,000 කින් අඩු වේ.",
+          "වත්කම් රු. 25,000 කින් වැඩි වී හිමිකම රු. 25,000 කින් වැඩි වේ.",
+          "වත්කම් වෙනස් නොවන අතර හිමිකම රු. 25,000 කින් අඩු වේ."
+        ],
+        correctIndex: 1,
+        explanation: "හිමිකරු පෞද්ගලික පරිභෝජනය සඳහා භාණ්ඩ ගැනීම 'ගැනිලි' (Drawings) වේ. එමගින් ව්‍යාපාරයේ තොගය (Assets) රු. 25,000 කින් අඩු වන අතර, හිමිකම (Equity) රු. 25,000 කින් අඩු වේ."
+      },
+      {
+        id: "q2",
+        subject: "economics",
+        subjectLabel: "Economics (ආර්ථික විද්‍යාව)",
+        type: "mcq",
+        year: "A/L Past Paper Style • Unit 02",
+        question: "භාණ්ඩයක මිල රු. 100 සිට රු. 120 දක්වා ඉහළ යන විට එහි ඉල්ලුම් ප්‍රමාණය ඒකක 500 සිට ඒකක 450 දක්වා අඩු වේ නම්, ලක්ෂ්‍ය ඉල්ලුම් මිල නම්‍යතාව (Point PED) කොපමණද?",
+        options: [
+          "-0.5 (අනම්‍ය ඉල්ලුමකි / Inelastic)",
+          "-2.0 (නම්‍ය ඉල්ලුමකි / Elastic)",
+          "-1.0 (ඒකීය නම්‍ය ඉල්ලුමකි / Unitary Elastic)",
+          "-0.25 (අනම්‍ය ඉල්ලුමකි / Inelastic)"
+        ],
+        correctIndex: 0,
+        explanation: "PED = (%ΔQd / %ΔP) = [(-50 / 500) × 100] / [(+20 / 100) × 100] = -10% / +20% = -0.5. නිරපේක්ෂ අගය 1 ට වඩා අඩු බැවින් (|PED| < 1) එය අනම්‍ය ඉල්ලුමකි."
+      },
+      {
+        id: "q3",
+        subject: "business",
+        subjectLabel: "Business Studies (ව්‍යාපාර අධ්‍යයනය)",
+        type: "mcq",
+        year: "A/L Past Paper Style • Unit 05",
+        question: "සංවිධානයක අපේක්ෂිත අරමුණු හා සැබෑ කාර්ය සාධනය සංසන්දනය කරමින් අපගමනයන් හඳුනාගෙන නිවැරදි කිරීමේ ක්‍රියාමාර්ග ගැනීම කුමන කළමනාකරණ කාර්යයට අයත් වේද?",
+        options: [
+          "සැලසුම්කරණය (Planning)",
+          "සංවිධානකරණය (Organizing)",
+          "මෙහෙයවීම (Leading)",
+          "පාලනය (Controlling)"
+        ],
+        correctIndex: 3,
+        explanation: "පාලනය (Controlling) යනු ප්‍රමිතීන් පිහිටුවීම, සැබෑ කාර්ය සාධනය මැනීම, සංසන්දනය කිරීම සහ අවශ්‍ය නිවැරදි කිරීමේ ක්‍රියාමාර්ග ගැනීමේ ක්‍රියාවලියයි."
+      },
+      {
+        id: "q4",
+        subject: "ict",
+        subjectLabel: "ICT (තොරතුරු තාක්ෂණය)",
+        type: "mcq",
+        year: "A/L Past Paper Style • Unit 03",
+        question: "What is the Decimal equivalent of the Binary number `101101`₂?",
+        options: [
+          "43",
+          "45",
+          "47",
+          "53"
+        ],
+        correctIndex: 1,
+        explanation: "1×2⁵ + 0×2⁴ + 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 32 + 0 + 8 + 4 + 0 + 1 = 45."
+      },
+      {
+        id: "q5",
+        subject: "accounting",
+        subjectLabel: "Accounting (ගිණුම්කරණය)",
+        type: "structured",
+        year: "Part II Structured • Unit 12",
+        question: "සමාගමක ස්ථාවර පිරිවැය රු. 240,000 කි. ඒකක විකුණුම් මිල රු. 80 ක් වන අතර ඒකක විචල්‍ය පිරිවැය රු. 50 කි.\n(i) ඒකක දායකත්වය (Contribution per unit) ගණනය කරන්න.\n(ii) සමච්ඡේද ලක්ෂ්‍යය (Break-Even Point) ඒකක වලින් හා රුපියල් වලින් ගණනය කරන්න.\n(iii) රු. 90,000 ක ලාභයක් ඉපයීමට අලෙවි කළ යුතු ඒකක ප්‍රමාණය සොයන්න.",
+        modelAnswer: "(i) ඒකක දායකත්වය = විකුණුම් මිල - විචල්‍ය පිරිවැය = රු. 80 - රු. 50 = රු. 30\n(ii) සමච්ඡේද ඒකක = ස්ථාවර පිරිවැය / ඒකක දායකත්වය = 240,000 / 30 = ඒකක 8,000\nසමච්ඡේද විකුණුම් අගය = 8,000 × රු. 80 = රු. 640,000\n(iii) අපේක්ෂිත ලාභය සඳහා ඒකක = (240,000 + 90,000) / 30 = 330,000 / 30 = ඒකක 11,000."
+      },
+      {
+        id: "q6",
+        subject: "economics",
+        subjectLabel: "Economics (ආර්ථික විද්‍යාව)",
+        type: "structured",
+        year: "Part II Essay • Unit 01",
+        question: "ආර්ථික විද්‍යාවේ මූලික ප්‍රශ්නය වන 'හිඟකම' (Scarcity) නිසා සෑම සමාජයකටම මුහුණ දීමට සිදුවන මූලික ආර්ථික ප්‍රශ්න තුන පැහැදිලි කරන්න.",
+        modelAnswer: "1. කුමක් කොපමණ නිපදවිය යුතුද? (What to produce and in what quantities?) - සම්පත් වෙන් කිරීමේ ගැටලුව.\n2. කෙසේ නිපදවිය යුතුද? (How to produce?) - ශ්‍රම සූක්ෂම හෝ ප්‍රාග්ධන සූක්ෂම නිෂ්පාදන ශිල්පීය ක්‍රම තෝරා ගැනීම.\n3. කා සඳහා නිපදවිය යුතුද? (For whom to produce?) - නිපදවූ භාණ්ඩ හා සේවා සමාජයේ පුද්ගලයන් අතර බෙදා හැරීමේ ගැටලුව."
+      }
+    ];
+
+    // ===========================================================
+    // 4. APPLICATION STATE & STORAGE
+    // ===========================================================
+    const state = {
+      uiLang: localStorage.getItem('edupro_ui_lang') || 'en',
+      answerLang: 'auto', // 'auto' | 'si' | 'en'
+      currentView: 'home',
+      heroImageBase64: null,
+      heroImageMime: null,
+      chatImageBase64: null,
+      chatImageMime: null,
+      chatImageName: '',
+      conversations: JSON.parse(localStorage.getItem('edupro_conversations') || '[]'),
+      activeChatId: null,
+      isGenerating: false,
+      recognition: null,
+      isRecordingChat: false,
+      isRecordingHero: false,
+      recentTopics: JSON.parse(localStorage.getItem('edupro_recent_topics') || JSON.stringify([
+        { title: "Accounting Equation & Double Entry", subject: "Accounting", time: "Today" },
+        { title: "ඉල්ලුම් මිල නම්‍යතාව (PED)", subject: "Economics", time: "Yesterday" },
+        { title: "SQL SELECT & JOIN Queries", subject: "ICT", time: "2 days ago" }
+      ])),
+      progress: JSON.parse(localStorage.getItem('edupro_progress') || JSON.stringify({
+        attemptedIds: [],
+        correctIds: [],
+        bySubject: {
+          accounting: { attempted: 0, correct: 0 },
+          business: { attempted: 0, correct: 0 },
+          economics: { attempted: 0, correct: 0 },
+          ict: { attempted: 0, correct: 0 }
+        }
+      }))
+    };
+
+    // ===========================================================
+    // 5. INITIALIZATION
+    // ===========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      setUiLanguage(state.uiLang);
+      renderRecentTopics();
+      updateProgressUI();
+      renderSyllabusTab('accounting');
+      renderPracticeQuestions();
+
+      if (state.conversations.length > 0) {
+        state.activeChatId = state.conversations[0].id;
+      } else {
+        createNewConversationObject(false);
+      }
+      renderChatHistoryList();
+      renderActiveChatMessages();
+    });
+
+    // ===========================================================
+    // 6. UI NAVIGATION & BILINGUAL INTERFACE TOGGLING
+    // ===========================================================
+    function switchView(viewName) {
+      state.currentView = viewName;
+      ['home', 'chat', 'syllabus', 'practice'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+        if (navBtn) {
+          if (v === viewName) {
+            navBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            navBtn.classList.add('bg-eduDark', 'text-white');
+          } else {
+            navBtn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            navBtn.classList.remove('bg-eduDark', 'text-white');
+          }
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function toggleStreamMenu() {
+      const menu = document.getElementById('stream-dropdown-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function selectStream(stream) {
+      document.getElementById('stream-dropdown-menu').classList.add('hidden');
+      if (stream === 'future') {
+        showToast(
+          state.uiLang === 'si'
+            ? 'විද්‍යා, තාක්ෂණ සහ කලා විෂය ධාරාවන් ළඟදීම එක් කෙරේ! දැනට උ/පෙළ වාණිජ විෂය ධාරාව සක්‍රීයයි.'
+            : 'Science, Tech & Arts streams are coming soon! Currently A/L Commerce is active.',
+          'info'
+        );
+      }
+    }
+
+    function setUiLanguage(lang) {
+      state.uiLang = lang;
+      localStorage.setItem('edupro_ui_lang', lang);
+
+      const enBtn = document.getElementById('lang-btn-en');
+      const siBtn = document.getElementById('lang-btn-si');
+      if (lang === 'en') {
+        enBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-eduDark shadow-sm';
+        siBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-eduDark font-sinhala';
+      } else {
+        siBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-eduDark shadow-sm font-sinhala';
+        enBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-eduDark';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang] && I18N[lang][key]) {
+          el.textContent = I18N[lang][key];
+        }
+      });
+
+      const heroInput = document.getElementById('hero-question-input');
+      if (heroInput) {
+        heroInput.placeholder = lang === 'si'
+          ? 'ඔබේ උ/පෙළ වාණිජ ප්‍රශ්නය සිංහලෙන් හෝ ඉංග්‍රීසියෙන් මෙහි ලියන්න... (උදා: ගිණුම්කරණ සමීකරණය කියන්නේ මොකක්ද?)'
+          : 'Type your A/L Commerce question in Sinhala or English... (e.g., ගිණුම්කරණ සමීකරණය කියන්නේ මොකක්ද?)';
+      }
+    }
+
+    function setAnswerLanguage(lang) {
+      state.answerLang = lang;
+      ['auto', 'si', 'en'].forEach(k => {
+        const btn = document.getElementById(`ans-lang-${k}`);
+        if (btn) {
+          if (k === lang) {
+            btn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-eduDark shadow-sm transition';
+          } else {
+            btn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold text-slate-600 hover:text-eduDark transition';
+          }
+        }
+      });
+      const label = lang === 'auto' ? 'Auto-Detect' : lang === 'si' ? 'Sinhala (සිංහල)' : 'English';
+      showToast(`AI Answer Language set to: ${label}`, 'info');
+    }
+
+    function toggleMobileChatSettings() {
+      const body = document.getElementById('chat-sidebar-body');
+      body.classList.toggle('hidden');
+      body.classList.toggle('flex');
+    }
+
+    // ===========================================================
+    // 7. HOMEPAGE QUICK ASK, IMAGE & VOICE HANDLERS
+    // ===========================================================
+    function handleHeroImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 8 * 1024 * 1024) {
+        showToast('Image must be smaller than 8MB.', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        state.heroImageBase64 = dataUrl.split(',')[1];
+        state.heroImageMime = file.type;
+        document.getElementById('hero-image-preview').src = dataUrl;
+        document.getElementById('hero-image-preview-wrap').classList.remove('hidden');
+        showToast('Question image attached! Click "Ask EduPro AI".', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearHeroImage() {
+      state.heroImageBase64 = null;
+      state.heroImageMime = null;
+      document.getElementById('hero-image-input').value = '';
+      document.getElementById('hero-image-preview-wrap').classList.add('hidden');
+    }
+
+    function toggleHeroVoiceInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('Speech recognition is not supported in this browser. Try Chrome or Edge.', 'error');
+        return;
+      }
+
+      if (state.isRecordingHero && state.recognition) {
+        state.recognition.stop();
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = state.uiLang === 'si' ? 'si-LK' : 'en-US';
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      const btn = document.getElementById('hero-voice-btn');
+      const label = document.getElementById('hero-voice-label');
+
+      recognition.onstart = () => {
+        state.isRecordingHero = true;
+        btn.classList.add('bg-red-100', 'text-red-700');
+        label.textContent = 'Listening...';
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = '';
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        document.getElementById('hero-question-input').value = transcript;
+      };
+
+      recognition.onerror = () => {
+        showToast('Voice recognition stopped or microphone blocked.', 'error');
+      };
+
+      recognition.onend = () => {
+        state.isRecordingHero = false;
+        btn.classList.remove('bg-red-100', 'text-red-700');
+        label.textContent = I18N[state.uiLang].btnVoice;
+      };
+
+      state.recognition = recognition;
+      recognition.start();
+    }
+
+    function submitHeroQuestion() {
+      const text = document.getElementById('hero-question-input').value.trim();
+      if (!text && !state.heroImageBase64) {
+        showToast(
+          state.uiLang === 'si'
+            ? 'කරුණාකර ප්‍රශ්නයක් ලියන්න හෝ ඡායාරූපයක් එක් කරන්න.'
+            : 'Please type a question or upload an image first.',
+          'error'
+        );
+        return;
+      }
+
+      // Transfer image to chat state if present
+      if (state.heroImageBase64) {
+        state.chatImageBase64 = state.heroImageBase64;
+        state.chatImageMime = state.heroImageMime;
+        state.chatImageName = 'Uploaded Question Photo';
+        clearHeroImage();
+      }
+
+      document.getElementById('hero-question-input').value = '';
+      switchView('chat');
+      startNewChat(false);
+      document.getElementById('chat-input').value = text || 'Please read and solve the question shown in this image step-by-step.';
+      sendChatMessage();
+    }
+
+    function quickAskFromHero(promptText) {
+      switchView('chat');
+      startNewChat(false);
+      document.getElementById('chat-input').value = promptText;
+      sendChatMessage();
+    }
+
+    function openSubjectSyllabus(subjectKey) {
+      switchView('syllabus');
+      renderSyllabusTab(subjectKey);
+    }
+
+    // ===========================================================
+    // 8. MULTIMODAL AI CHAT ENGINE (GEMINI API INTEGRATION)
+    // ===========================================================
+    function createNewConversationObject(render = true) {
+      const newConv = {
+        id: 'chat_' + Date.now(),
+        title: state.uiLang === 'si' ? 'නව සංවාදය' : 'New Study Session',
+        createdAt: new Date().toLocaleDateString(),
+        messages: []
+      };
+      state.conversations.unshift(newConv);
+      state.activeChatId = newConv.id;
+      saveConversations();
+      if (render) {
+        renderChatHistoryList();
+        renderActiveChatMessages();
+      }
+      return newConv;
+    }
+
+    function startNewChat(notify = true) {
+      stopTts();
+      clearChatImage();
+      createNewConversationObject(true);
+      if (notify) {
+        showToast(state.uiLang === 'si' ? 'නව සංවාදයක් ආරම්භ කරන ලදී' : 'Started a new conversation', 'info');
+      }
+    }
+
+    function getActiveConversation() {
+      let conv = state.conversations.find(c => c.id === state.activeChatId);
+      if (!conv) {
+        conv = createNewConversationObject(false);
+      }
+      return conv;
+    }
+
+    function saveConversations() {
+      // Avoid storing huge base64 images repeatedly in localStorage quota
+      const sanitized = state.conversations.slice(0, 15).map(c => ({
+        ...c,
+        messages: c.messages.map(m => ({
+          role: m.role,
+          text: m.text,
+          hasImage: Boolean(m.imageDataUrl || m.hasImage),
+          timestamp: m.timestamp
+        }))
+      }));
+      try {
+        localStorage.setItem('edupro_conversations', JSON.stringify(sanitized));
+      } catch (e) {
+        // Fallback if storage full
+      }
+    }
+
+    function clearAllHistory() {
+      state.conversations = [];
+      localStorage.removeItem('edupro_conversations');
+      createNewConversationObject(true);
+      showToast('Conversation history cleared.', 'info');
+    }
+
+    function renderChatHistoryList() {
+      const list = document.getElementById('chat-history-list');
+      if (!list) return;
+      list.innerHTML = state.conversations.map(conv => {
+        const isActive = conv.id === state.activeChatId;
+        return `
+          <button onclick="selectConversation('${conv.id}')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs transition flex items-center justify-between gap-2 ${
+            isActive ? 'bg-blue-100/80 text-eduDark font-bold border border-blue-200' : 'hover:bg-white text-slate-600 font-medium'
+          }">
+            <span class="truncate flex items-center gap-2">
+              <i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0 ${isActive ? 'text-eduPrimary' : 'text-slate-400'}"></i>
+              <span class="truncate">${escapeHtml(conv.title)}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function selectConversation(chatId) {
+      stopTts();
+      state.activeChatId = chatId;
+      renderChatHistoryList();
+      renderActiveChatMessages();
+    }
+
+    function renderActiveChatMessages() {
+      const container = document.getElementById('chat-messages');
+      const conv = getActiveConversation();
+
+      if (conv.messages.length === 0) {
+        container.innerHTML = `
+          <div class="max-w-xl mx-auto text-center my-auto py-8 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-eduDark to-eduPrimary text-white flex items-center justify-center mx-auto mb-4 shadow-md">
+              <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-eduDark mb-2">
+              ${state.uiLang === 'si' ? 'ආයුබෝවන්! මම ඔබේ EduPro AI ගුරුවරයා.' : 'Ayubowan! Welcome to EduPro AI Tutor'}
+            </h3>
+            <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+              ${state.uiLang === 'si'
+                ? 'ශ්‍රී ලංකා අ.පො.ස. (උසස් පෙළ) වාණිජ විෂය ධාරාවේ (ගිණුම්කරණය, ව්‍යාපාර අධ්‍යයනය, ආර්ථික විද්‍යාව, ICT) ඕනෑම ප්‍රශ්නයක් සිංහලෙන් හෝ ඉංග්‍රීසියෙන් අසන්න. පොත් පිටු හෝ ප්‍රශ්න පත්‍ර ඡායාරූප එක් කිරීමටද හැක.'
+                : 'Ask any question from the official Sri Lankan G.C.E. A/L Commerce syllabus (Accounting, Business Studies, Economics, ICT) in Sinhala or English—by typing, uploading a photo, or speaking.'}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
+              <button onclick="fillChatPrompt('ගිණුම්කරණ සමීකරණය කියන්නේ මොකක්ද? උදාහරණ 3ක් සමඟ පැහැදිලි කරන්න.')" class="p-3 rounded-2xl bg-white border border-slate-200 hover:border-eduPrimary shadow-sm transition">
+                <span class="text-[10px] font-bold text-eduPrimary uppercase">Accounting • සිංහල</span>
+                <p class="text-xs font-semibold text-eduDark mt-0.5">ගිණුම්කරණ සමීකරණය කියන්නේ මොකක්ද?</p>
+              </button>
+              <button onclick="fillChatPrompt('Explain the difference between Fiscal Policy and Monetary Policy in Sri Lanka.')" class="p-3 rounded-2xl bg-white border border-slate-200 hover:border-eduPrimary shadow-sm transition">
+                <span class="text-[10px] font-bold text-emerald-600 uppercase">Economics • English</span>
+                <p class="text-xs font-semibold text-eduDark mt-0.5">Fiscal Policy vs Monetary Policy</p>
+              </button>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = conv.messages.map((msg, idx) => {
+        if (msg.role === 'user') {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-[88%] sm:max-w-[75%] bg-eduDark text-white rounded-2xl rounded-tr-sm px-4 py-3 shadow-sm">
+                ${msg.imageDataUrl ? `<img src="${msg.imageDataUrl}" alt="Uploaded question" class="max-h-56 w-auto rounded-xl mb-2.5 border border-white/20" />` : ''}
+                ${msg.hasImage && !msg.imageDataUrl ? `<div class="text-[11px] bg-white/10 px-2.5 py-1 rounded-lg mb-2 inline-flex items-center gap-1"><i data-lucide="image" class="w-3 h-3"></i> Attached Question Image</div>` : ''}
+                <p class="text-sm sm:text-base whitespace-pre-wrap leading-relaxed">${escapeHtml(msg.text)}</p>
+              </div>
+            </div>
+          `;
+        } else {
+          const renderedHtml = marked.parse(msg.text || '');
+          return `
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-eduPrimary to-eduDark text-white flex items-center justify-center shrink-0 mt-1 shadow-sm">
+                <i data-lucide="bot" class="w-4 h-4"></i>
+              </div>
+              <div class="flex-1 min-w-0 max-w-[92%] sm:max-w-[84%] bg-white border border-slate-200/90 rounded-2xl rounded-tl-sm p-4 sm:p-5 shadow-card">
+                <div class="markdown-body text-sm sm:text-[15px] text-eduText">
+                  ${renderedHtml}
+                </div>
+                <!-- Action Toolbar for AI Answer -->
+                <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="speakText(${idx})" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-eduDark text-xs font-semibold transition" title="Listen to Answer (TTS)">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5 text-eduPrimary"></i>
+                      <span>Listen</span>
+                    </button>
+                    <button onclick="copyMessageText(${idx})" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" title="Copy Answer">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      <span>Copy</span>
+                    </button>
+                    ${idx === conv.messages.length - 1 ? `
+                      <button onclick="regenerateLastAnswer()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" title="Regenerate Answer">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Regenerate</span>
+                      </button>
+                    ` : ''}
+                  </div>
+                  <span class="text-[10px] font-medium text-slate-400">NIE A/L Commerce AI</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
+
+      lucide.createIcons();
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function handleChatImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+      if (!validTypes.includes(file.type)) {
+        showToast('Please upload a JPG, JPEG, PNG, or WEBP image.', 'error');
+        return;
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        showToast('File size exceeds 8MB limit.', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        state.chatImageBase64 = dataUrl.split(',')[1];
+        state.chatImageMime = file.type;
+        state.chatImageName = file.name;
+
+        document.getElementById('chat-image-preview').src = dataUrl;
+        document.getElementById('chat-image-name').textContent = file.name;
+        document.getElementById('chat-image-preview-container').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearChatImage() {
+      state.chatImageBase64 = null;
+      state.chatImageMime = null;
+      state.chatImageName = '';
+      const input = document.getElementById('chat-image-input');
+      if (input) input.value = '';
+      const container = document.getElementById('chat-image-preview-container');
+      if (container) container.classList.add('hidden');
+    }
+
+    function toggleChatVoiceRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('Speech recognition is not supported in this browser. Please use Chrome or Edge.', 'error');
+        return;
+      }
+
+      if (state.isRecordingChat && state.recognition) {
+        stopChatVoiceRecognition();
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      const selectedVoiceLang = document.getElementById('voice-lang-select').value;
+      recognition.lang = selectedVoiceLang;
+      recognition.interimResults = true;
+      recognition.continuous = true;
+
+      const banner = document.getElementById('voice-recording-banner');
+      const micBtn = document.getElementById('chat-mic-btn');
+      const chatInput = document.getElementById('chat-input');
+      const existingText = chatInput.value ? chatInput.value + ' ' : '';
+
+      recognition.onstart = () => {
+        state.isRecordingChat = true;
+        banner.classList.remove('hidden');
+        micBtn.classList.add('bg-red-100', 'text-red-600');
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = '';
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        chatInput.value = existingText + transcript;
+        autoResizeTextarea(chatInput);
+      };
+
+      recognition.onerror = (event) => {
+        if (event.error !== 'no-speech') {
+          showToast('Microphone error: ' + event.error, 'error');
+        }
+      };
+
+      recognition.onend = () => {
+        state.isRecordingChat = false;
+        banner.classList.add('hidden');
+        micBtn.classList.remove('bg-red-100', 'text-red-600');
+      };
+
+      state.recognition = recognition;
+      recognition.start();
+    }
+
+    function stopChatVoiceRecognition() {
+      if (state.recognition) {
+        state.recognition.stop();
+      }
+    }
+
+    function fillChatPrompt(text) {
+      const input = document.getElementById('chat-input');
+      input.value = text;
+      autoResizeTextarea(input);
+      input.focus();
+    }
+
+    function autoResizeTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 144) + 'px';
+    }
+
+    function handleChatKeydown(event) {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendChatMessage();
+      }
+    }
+
+    async function sendChatMessage() {
+      if (state.isGenerating) return;
+      if (state.isRecordingChat) stopChatVoiceRecognition();
+
+      const inputEl = document.getElementById('chat-input');
+      const rawText = inputEl.value.trim();
+      const hasImg = Boolean(state.chatImageBase64);
+
+      if (!rawText && !hasImg) {
+        showToast('Please enter a question or attach an image.', 'error');
+        return;
+      }
+
+      const userText = rawText || 'කරුණාකර මෙම ඡායාරූපයේ ඇති ප්‍රශ්නය කියවා පියවරෙන් පියවර විසඳා පැහැදිලි කරන්න. (Please read and solve the question in this image step-by-step.)';
+      const imgBase64 = state.chatImageBase64;
+      const imgMime = state.chatImageMime;
+      const imgDataUrl = hasImg ? `data:${imgMime};base64,${imgBase64}` : null;
+
+      // Reset inputs
+      inputEl.value = '';
+      inputEl.style.height = 'auto';
+      clearChatImage();
+
+      const conv = getActiveConversation();
+      if (conv.messages.length === 0) {
+        conv.title = userText.slice(0, 42) + (userText.length > 42 ? '...' : '');
+      }
+
+      conv.messages.push({
+        role: 'user',
+        text: userText,
+        imageDataUrl: imgDataUrl,
+        hasImage: hasImg,
+        timestamp: new Date().toISOString()
+      });
+
+      // Track in Recently Studied
+      addRecentTopic(userText.slice(0, 45), document.getElementById('chat-subject-select').value.split(' ')[0]);
+
+      renderChatHistoryList();
+      renderActiveChatMessages();
+      appendLoadingBubble();
+
+      state.isGenerating = true;
+      document.getElementById('chat-send-btn').disabled = true;
+
+      try {
+        const aiReply = await callGeminiCommerceTutor(conv.messages, imgBase64, imgMime);
+        removeLoadingBubble();
+        conv.messages.push({
+          role: 'model',
+          text: aiReply,
+          timestamp: new Date().toISOString()
+        });
+        saveConversations();
+        renderActiveChatMessages();
+      } catch (err) {
+        removeLoadingBubble();
+        conv.messages.push({
+          role: 'model',
+          text: "⚠️ **Connection Notice:** I encountered a temporary network issue reaching the AI service. Please check your internet connection and click **Regenerate** to try again.",
+          timestamp: new Date().toISOString()
+        });
+        renderActiveChatMessages();
+      } finally {
+        state.isGenerating = false;
+        document.getElementById('chat-send-btn').disabled = false;
+      }
+    }
+
+    async function regenerateLastAnswer() {
+      if (state.isGenerating) return;
+      const conv = getActiveConversation();
+      if (conv.messages.length === 0) return;
+
+      if (conv.messages[conv.messages.length - 1].role === 'model') {
+        conv.messages.pop();
+      }
+      renderActiveChatMessages();
+      appendLoadingBubble();
+
+      state.isGenerating = true;
+      try {
+        const lastUserMsg = conv.messages[conv.messages.length - 1];
+        let b64 = null, mime = null;
+        if (lastUserMsg && lastUserMsg.imageDataUrl) {
+          mime = lastUserMsg.imageDataUrl.split(';')[0].split(':')[1];
+          b64 = lastUserMsg.imageDataUrl.split(',')[1];
+        }
+        const aiReply = await callGeminiCommerceTutor(conv.messages, b64, mime);
+        removeLoadingBubble();
+        conv.messages.push({
+          role: 'model',
+          text: aiReply,
+          timestamp: new Date().toISOString()
+        });
+        saveConversations();
+        renderActiveChatMessages();
+      } catch (e) {
+        removeLoadingBubble();
+        showToast('Unable to regenerate answer right now.', 'error');
+      } finally {
+        state.isGenerating = false;
+      }
+    }
+
+    function appendLoadingBubble() {
+      const container = document.getElementById('chat-messages');
+      const loader = document.createElement('div');
+      loader.id = 'ai-loading-bubble';
+      loader.className = 'flex items-start gap-3';
+      loader.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-eduPrimary to-eduDark text-white flex items-center justify-center shrink-0 mt-1">
+          <i data-lucide="bot" class="w-4 h-4"></i>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-5 py-4 shadow-card flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-eduPrimary typing-dot"></span>
+          <span class="w-2 h-2 rounded-full bg-eduPrimary typing-dot"></span>
+          <span class="w-2 h-2 rounded-full bg-eduPrimary typing-dot"></span>
+          <span class="text-xs font-medium text-slate-500 ml-2">Analyzing NIE A/L Commerce Syllabus...</span>
+        </div>
+      `;
+      container.appendChild(loader);
+      lucide.createIcons();
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function removeLoadingBubble() {
+      const loader = document.getElementById('ai-loading-bubble');
+      if (loader) loader.remove();
+    }
+
+    async function callGeminiCommerceTutor(messages, latestImageBase64, latestImageMime) {
+      const selectedSubject = document.getElementById('chat-subject-select').value;
+      const ansLang = state.answerLang;
+
+      let langRule = "Detect the language of the student's question. If the student writes in Sinhala, reply in clear, natural, academic Sinhala Unicode (with key English accounting/commerce terms in brackets). If the student writes in English, reply in clear English (with key Sinhala terms in brackets where helpful).";
+      if (ansLang === 'si') {
+        langRule = "CRITICAL OVERRIDE: Regardless of whether the student asked in English or Sinhala, you MUST write your entire explanation in clear, natural Sinhala Unicode (සිංහල), including key English technical terms in parentheses.";
+      } else if (ansLang === 'en') {
+        langRule = "CRITICAL OVERRIDE: Regardless of whether the student asked in Sinhala or English, you MUST write your entire explanation in clear English, including key Sinhala technical terms in parentheses.";
+      }
+
+      const systemPrompt = `You are EduPro AI, an expert Sri Lankan G.C.E. Advanced Level (A/L) Commerce Stream Tutor aligned strictly with the official National Institute of Education (NIE) Sri Lanka syllabus.
+
+Subjects covered:
+1. Accounting (ගිණුම්කරණය - Subject 33, aligned with LKAS/SLFRS & Sri Lankan A/L standards)
+2. Business Studies (ව්‍යාපාර අධ්‍යයනය - Subject 32)
+3. Economics (ආර්ථික විද්‍යාව - Subject 21)
+4. Information & Communication Technology / ICT (තොරතුරු හා සන්නිවේදන තාක්ෂණය - Subject 20)
+
+Current Subject Focus selected by student: ${selectedSubject}.
+
+Language Instruction:
+${langRule}
+
+Pedagogical & Formatting Rules:
+1. Start by identifying the relevant **Subject** and **Syllabus Unit/Topic** (e.g., **Subject:** Accounting | **Topic:** Unit 02 - Accounting Equation).
+2. If an image is attached, perform careful OCR and visual analysis of the Sinhala or English text, handwritten notes, or accounting tables inside the image, transcribe/summarize the question briefly, and solve it step-by-step.
+3. For Accounting calculations, show clear formulas, step-by-step workings, and formatted Markdown tables for Journal Entries, Ledger Accounts, or Financial Statements.
+4. Include a **Bilingual Key Terms (පාරිභාෂික වචන)** section listing 3–5 important terms in both Sinhala and English.
+5. Include practical Sri Lankan examples (using Rs. / රු., local business contexts) to help the student truly understand the concept.
+6. NEVER invent fake NIE syllabus unit numbers, fake past paper years, or fake textbook citations. If a question is outside the Sri Lankan A/L Commerce syllabus or unclear, honestly state so and guide the student back to relevant A/L Commerce concepts.`;
+
+      // Build conversation contents (last 8 turns for context)
+      const recentMsgs = messages.slice(-8);
+      const contents = recentMsgs.map((m, idx) => {
+        const isLastUser = (idx === recentMsgs.length - 1) && m.role === 'user';
+        const parts = [{ text: m.text }];
+        if (isLastUser && latestImageBase64 && latestImageMime) {
+          parts.push({
+            inlineData: {
+              mimeType: latestImageMime,
+              data: latestImageBase64
+            }
+          });
+        }
+        return {
+          role: m.role === 'user' ? 'user' : 'model',
+          parts
+        };
+      });
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents,
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        }
+      };
+
+      // Exponential backoff fetch
+      let delay = 1000;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (replyText) return replyText;
+          throw new Error('Empty candidate');
+        } catch (err) {
+          if (attempt === 3) throw err;
+          await new Promise(res => setTimeout(res, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // ===========================================================
+    // 9. TEXT-TO-SPEECH (TTS) & CLIPBOARD UTILITIES
+    // ===========================================================
+    function speakText(msgIndex) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Text-to-Speech is not supported in this browser.', 'error');
+        return;
+      }
+
+      const conv = getActiveConversation();
+      const msg = conv.messages[msgIndex];
+      if (!msg) return;
+
+      window.speechSynthesis.cancel();
+
+      // Strip Markdown symbols for cleaner speech
+      const cleanText = msg.text
+        .replace(/[#*`_~>|]/g, ' ')
+        .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      // Detect Sinhala Unicode range (\u0D80-\u0DFF)
+      const hasSinhala = /[\u0D80-\u0DFF]/.test(cleanText);
+      utterance.lang = hasSinhala ? 'si-LK' : 'en-US';
+      utterance.rate = 0.98;
+
+      const ttsBar = document.getElementById('tts-active-bar');
+      utterance.onstart = () => {
+        ttsBar.classList.remove('hidden');
+        ttsBar.classList.add('flex');
+      };
+      utterance.onend = () => {
+        ttsBar.classList.add('hidden');
+        ttsBar.classList.remove('flex');
+      };
+      utterance.onerror = () => {
+        ttsBar.classList.add('hidden');
+        ttsBar.classList.remove('flex');
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function pauseTts() {
+      if ('speechSynthesis' in window) window.speechSynthesis.pause();
+    }
+
+    function resumeTts() {
+      if ('speechSynthesis' in window) window.speechSynthesis.resume();
+    }
+
+    function stopTts() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const ttsBar = document.getElementById('tts-active-bar');
+        if (ttsBar) {
+          ttsBar.classList.add('hidden');
+          ttsBar.classList.remove('flex');
+        }
+      }
+    }
+
+    function copyMessageText(msgIndex) {
+      const conv = getActiveConversation();
+      const msg = conv.messages[msgIndex];
+      if (!msg) return;
+
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = msg.text;
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempTextarea);
+
+      showToast(state.uiLang === 'si' ? 'පිළිතුර පිටපත් කර ගන්නා ලදී!' : 'Answer copied to clipboard!', 'success');
+    }
+
+    // ===========================================================
+    // 10. SYLLABUS EXPLORER RENDERING
+    // ===========================================================
+    function renderSyllabusTab(subjectKey) {
+      ['accounting', 'business', 'economics', 'ict'].forEach(key => {
+        const tab = document.getElementById(`tab-${key}`);
+        if (!tab) return;
+        if (key === subjectKey) {
+          tab.className = 'syllabus-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-eduDark text-white shadow-sm transition flex items-center gap-2';
+        } else {
+          tab.className = 'syllabus-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition flex items-center gap-2';
+        }
+      });
+
+      const units = SYLLABUS_DATA[subjectKey] || [];
+      const container = document.getElementById('syllabus-units-container');
+
+      container.innerHTML = units.map((u, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
+          <button onclick="toggleSyllabusAccordion('${subjectKey}_${idx}')" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-eduPrimary bg-blue-50 px-2.5 py-0.5 rounded-md mb-1">${u.unit}</span>
+              <h3 class="text-base sm:text-lg font-bold text-eduDark">${u.titleEn}</h3>
+              <p class="text-xs sm:text-sm font-medium text-slate-500 font-sinhala">${u.titleSi}</p>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-eduLight flex items-center justify-center text-eduDark shrink-0">
+              <i data-lucide="chevron-down" id="icon-${subjectKey}_${idx}" class="w-4 h-4 transition-transform"></i>
+            </div>
+          </button>
+
+          <div id="body-${subjectKey}_${idx}" class="${idx === 0 ? 'block' : 'hidden'} px-5 pb-5 pt-2 border-t border-slate-100 space-y-4">
+            <!-- Short Notes -->
+            <div class="p-4 rounded-xl bg-eduLight/70">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-eduDark mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-eduPrimary"></i> Short Notes & Concept Summary
+              </h4>
+              <p class="text-sm text-slate-700 leading-relaxed">${u.notes}</p>
+            </div>
+
+            <!-- Bilingual Key Terms -->
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Bilingual Key Terms (පාරිභාෂික වචන)</h4>
+              <div class="flex flex-wrap gap-2">
+                ${u.terms.map(t => `
+                  <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-eduDark">
+                    ${t.en} — <span class="font-sinhala text-eduPrimary">${t.si}</span>
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Past Paper Question & Model Answer -->
+            <div class="p-4 rounded-xl border border-blue-200/80 bg-blue-50/40">
+              <span class="text-[11px] font-bold text-eduPrimary uppercase">Past Paper / Model Question</span>
+              <p class="text-sm font-semibold text-eduDark mt-1 mb-2">${u.pastQuestion}</p>
+              <div class="p-3 rounded-lg bg-white border border-slate-200/70 text-xs sm:text-sm text-slate-700 whitespace-pre-line">
+                <strong class="text-emerald-700">Model Answer:</strong>\n${u.modelAnswer}
+              </div>
+            </div>
+
+            <!-- Ask AI Action -->
+            <div class="flex justify-end">
+              <button onclick="askAiAboutUnit('${u.titleEn.replace(/'/g, "\\'")}', '${u.titleSi.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-eduPrimary hover:bg-eduDark text-white text-xs font-bold shadow-sm transition">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Ask AI Tutor About This Unit</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function toggleSyllabusAccordion(id) {
+      const body = document.getElementById(`body-${id}`);
+      const icon = document.getElementById(`icon-${id}`);
+      if (body) body.classList.toggle('hidden');
+      if (icon) icon.classList.toggle('rotate-180');
+    }
+
+    function askAiAboutUnit(titleEn, titleSi) {
+      addRecentTopic(`${titleEn} (${titleSi})`, 'Syllabus');
+      quickAskFromHero(`Explain the Sri Lankan G.C.E. A/L syllabus unit "${titleEn} (${titleSi})" with key points, examples, and a practice exam question.`);
+    }
+
+    // ===========================================================
+    // 11. PRACTICE & EXAMINATION HUB + PROGRESS TRACKING
+    // ===========================================================
+    function renderPracticeQuestions() {
+      const subjFilter = document.getElementById('practice-subject-filter').value;
+      const typeFilter = document.getElementById('practice-type-filter').value;
+
+      const filtered = PRACTICE_QUESTIONS.filter(q => {
+        const matchSubj = subjFilter === 'all' || q.subject === subjFilter;
+        const matchType = typeFilter === 'all' || q.type === typeFilter;
+        return matchSubj && matchType;
+      });
+
+      const container = document.getElementById('practice-questions-list');
+      container.innerHTML = filtered.map((q, index) => {
+        const isAttempted = state.progress.attemptedIds.includes(q.id);
+        const isCorrect = state.progress.correctIds.includes(q.id);
+
+        if (q.type === 'mcq') {
+          return `
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-blue-50 text-eduDark text-xs font-bold">${q.subjectLabel}</span>
+                <span class="text-xs font-semibold text-slate-400">${q.year}</span>
+              </div>
+              <p class="text-sm sm:text-base font-bold text-eduDark whitespace-pre-line mb-4 leading-relaxed">${q.question}</p>
+
+              <div class="space-y-2.5 mb-4">
+                ${q.options.map((opt, optIdx) => `
+                  <button onclick="submitMcqAnswer('${q.id}', ${optIdx})" id="opt-${q.id}-${optIdx}" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-eduPrimary hover:bg-blue-50/40 text-xs sm:text-sm font-medium text-eduText transition flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-eduLight text-eduDark font-bold text-xs flex items-center justify-center shrink-0">${optIdx + 1}</span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- Feedback Box -->
+              <div id="feedback-${q.id}" class="${isAttempted ? 'block' : 'hidden'} p-4 rounded-xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-amber-900'} text-xs sm:text-sm mb-3">
+                <p class="font-bold mb-1">${isCorrect ? '✅ Correct Answer!' : '💡 Explanation:'}</p>
+                <p class="leading-relaxed">${q.explanation}</p>
+              </div>
+
+              <div class="flex justify-end">
+                <button onclick="quickAskFromHero(${JSON.stringify(q.question + ' - කරුණාකර මෙම ප්‍රශ්නය සවිස්තරාත්මකව පැහැදිලි කරන්න.')})" class="text-xs font-bold text-eduPrimary hover:text-eduDark flex items-center gap-1">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Explain Deeper with AI
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold">${q.subjectLabel}</span>
+                <span class="text-xs font-semibold text-slate-400">${q.year}</span>
+              </div>
+              <p class="text-sm sm:text-base font-bold text-eduDark whitespace-pre-line mb-4 leading-relaxed">${q.question}</p>
+
+              <textarea id="struct-input-${q.id}" rows="3" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs sm:text-sm text-eduText mb-3 focus:bg-white focus:border-eduPrimary" placeholder="Write your answer notes here before checking the model answer..."></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button onclick="revealStructuredAnswer('${q.id}')" class="px-4 py-2 rounded-xl bg-eduDark hover:bg-eduPrimary text-white text-xs font-bold transition">
+                  View Model Marking Scheme
+                </button>
+                <button onclick="quickAskFromHero(${JSON.stringify(q.question + ' - සම්පූර්ණ ආදර්ශ පිළිතුර පියවරෙන් පියවර ලබා දෙන්න.')})" class="text-xs font-bold text-eduPrimary hover:text-eduDark flex items-center gap-1">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Grade / Explain with AI
+                </button>
+              </div>
+
+              <div id="struct-model-${q.id}" class="hidden mt-4 p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm text-emerald-950 whitespace-pre-line leading-relaxed">
+                <strong>Official Marking Scheme / Model Answer:</strong>\n${q.modelAnswer}
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function submitMcqAnswer(qId, selectedIdx) {
+      const q = PRACTICE_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      const isCorrect = selectedIdx === q.correctIndex;
+
+      // Style options
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${qId}-${idx}`);
+        if (!btn) return;
+        btn.classList.remove('border-slate-200', 'bg-emerald-50', 'border-emerald-500', 'bg-red-50', 'border-red-500');
+        if (idx === q.correctIndex) {
+          btn.classList.add('bg-emerald-50', 'border-emerald-500', 'font-bold');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('bg-red-50', 'border-red-500');
+        } else {
+          btn.classList.add('border-slate-200', 'opacity-75');
+        }
+      });
+
+      const feedback = document.getElementById(`feedback-${qId}`);
+      if (feedback) {
+        feedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-amber-50', 'border-amber-200', 'text-amber-900');
+        if (isCorrect) {
+          feedback.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-900');
+          feedback.innerHTML = `<p class="font-bold mb-1">✅ නිවැරදියි! (Correct Answer)</p><p>${q.explanation}</p>`;
+        } else {
+          feedback.classList.add('bg-amber-50', 'border', 'border-amber-200', 'text-amber-900');
+          feedback.innerHTML = `<p class="font-bold mb-1">❌ නැවත උත්සාහ කරන්න (Correct Option: ${q.correctIndex + 1})</p><p>${q.explanation}</p>`;
+        }
+      }
+
+      // Record in Progress Tracker if first attempt
+      if (!state.progress.attemptedIds.includes(qId)) {
+        state.progress.attemptedIds.push(qId);
+        state.progress.bySubject[q.subject].attempted += 1;
+        if (isCorrect) {
+          state.progress.correctIds.push(qId);
+          state.progress.bySubject[q.subject].correct += 1;
+        }
+        saveProgress();
+        updateProgressUI();
+      }
+    }
+
+    function revealStructuredAnswer(qId) {
+      const box = document.getElementById(`struct-model-${qId}`);
+      if (box) box.classList.toggle('hidden');
+      const q = PRACTICE_QUESTIONS.find(item => item.id === qId);
+      if (q && !state.progress.attemptedIds.includes(qId)) {
+        state.progress.attemptedIds.push(qId);
+        state.progress.correctIds.push(qId);
+        state.progress.bySubject[q.subject].attempted += 1;
+        state.progress.bySubject[q.subject].correct += 1;
+        saveProgress();
+        updateProgressUI();
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem('edupro_progress', JSON.stringify(state.progress));
+    }
+
+    function resetProgress() {
+      state.progress = {
+        attemptedIds: [],
+        correctIds: [],
+        bySubject: {
+          accounting: { attempted: 0, correct: 0 },
+          business: { attempted: 0, correct: 0 },
+          economics: { attempted: 0, correct: 0 },
+          ict: { attempted: 0, correct: 0 }
+        }
+      };
+      saveProgress();
+      updateProgressUI();
+      renderPracticeQuestions();
+      showToast('Student progress reset.', 'info');
+    }
+
+    function updateProgressUI() {
+      const totalAttempted = state.progress.attemptedIds.length;
+      const totalCorrect = state.progress.correctIds.length;
+      const accuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+
+      const statAtt = document.getElementById('stat-attempted');
+      const statAcc = document.getElementById('stat-accuracy');
+      if (statAtt) statAtt.textContent = totalAttempted;
+      if (statAcc) statAcc.textContent = `${accuracy}%`;
+
+      const homeBadge = document.getElementById('home-accuracy-badge');
+      const homeText = document.getElementById('home-progress-text');
+      if (homeBadge) homeBadge.textContent = `${accuracy}% Accuracy`;
+      if (homeText) {
+        homeText.textContent = totalAttempted > 0
+          ? `You have completed ${totalAttempted} practice questions!`
+          : 'Start a quick quiz to track your mastery!';
+      }
+
+      ['accounting', 'business', 'economics', 'ict'].forEach(subj => {
+        const data = state.progress.bySubject[subj] || { attempted: 0, correct: 0 };
+        const pct = data.attempted > 0 ? Math.round((data.correct / data.attempted) * 100) : 0;
+        const pctEl = document.getElementById(`mastery-${subj}-pct`);
+        const barEl = document.getElementById(`mastery-${subj}-bar`);
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (barEl) barEl.style.width = `${pct}%`;
+      });
+    }
+
+    // ===========================================================
+    // 12. RECENTLY STUDIED TOPICS & HELPER UTILITIES
+    // ===========================================================
+    function addRecentTopic(title, subject) {
+      state.recentTopics.unshift({ title, subject, time: 'Just now' });
+      state.recentTopics = state.recentTopics.slice(0, 4);
+      localStorage.setItem('edupro_recent_topics', JSON.stringify(state.recentTopics));
+      renderRecentTopics();
+    }
+
+    function renderRecentTopics() {
+      const container = document.getElementById('recent-topics-list');
+      if (!container) return;
+      container.innerHTML = state.recentTopics.map(item => `
+        <div onclick="quickAskFromHero(${JSON.stringify(item.title)})" class="cursor-pointer p-3 rounded-xl bg-eduLight/80 hover:bg-blue-100/70 transition flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-eduDark truncate">${escapeHtml(item.title)}</p>
+            <span class="text-[10px] font-semibold text-slate-500">${escapeHtml(item.subject)} • ${item.time}</span>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-eduDark text-white border-blue-700',
+        success: 'bg-emerald-700 text-white border-emerald-600',
+        error: 'bg-red-600 text-white border-red-500'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
